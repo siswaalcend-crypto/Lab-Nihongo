@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語ラボ · Virtual Lab Minna no Nihongo Bab 10 & 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1230; --bg2:#151c46; --card:#1b2452; --card2:#222d63; --line:#2f3b7a;
+  --tx:#eef1ff; --mut:#a9b2e0; --pink:#ff5c8a; --pink2:#ff9ab8; --mint:#3ddc97; --sky:#4cc9f0;
+  --gold:#ffd166; --red:#ff5d5d; --vio:#9b7bff; --r:18px;
+  --jp:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#3a1d5c 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0f4a6b 0%,transparent 55%),var(--bg);color:var(--tx);min-height:100vh;line-height:1.55;overflow-x:hidden}
+.jp{font-family:var(--jp)}
+ruby rt{font-size:.5em;color:var(--pink2);font-family:var(--jp)}
+body.no-furi rt{visibility:hidden}
+body.no-romaji .ro{display:none!important}
+body.no-arti .ar{display:none!important}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit}
+
+/* petals */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#petals span{position:absolute;top:-30px;width:14px;height:10px;background:linear-gradient(135deg,#ffc2d6,#ff7aa5);border-radius:80% 0 80% 0;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(120px,110vh) rotate(720deg)}}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(13,18,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;cursor:pointer}
+.logo .torii{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pink),#ff8a5c);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 6px 20px #ff5c8a55}
+.logo small{display:block;font-weight:600;color:var(--mut);font-size:.7rem}
+.nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+.nav button{background:transparent;color:var(--mut);padding:8px 12px;border-radius:999px;font-weight:600;font-size:.86rem;transition:.2s}
+.nav button:hover{color:#fff;background:#ffffff12}
+.nav button.on{background:linear-gradient(135deg,var(--pink),var(--vio));color:#fff;box-shadow:0 4px 18px #ff5c8a44}
+.player{display:flex;align-items:center;gap:10px;background:var(--card);padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);cursor:pointer}
+.ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--mint));display:grid;place-items:center;font-weight:800;color:#0d1230}
+.pinfo{font-size:.75rem;line-height:1.2;min-width:120px}
+.pinfo b{font-size:.82rem}
+.xpbar{height:6px;background:#0d1230;border-radius:9px;margin-top:4px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));width:0;transition:width .6s}
+
+main{position:relative;z-index:1;max-width:1200px;margin:auto;padding:22px 16px 80px}
+.sec{display:none;animation:fade .4s}
+.sec.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-head{margin:6px 0 18px}
+.sec-head h2{font-size:1.7rem;font-weight:800}
+.sec-head p{color:var(--mut)}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px #00000040}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.btn{background:linear-gradient(135deg,var(--pink),var(--vio));color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;font-size:.92rem;transition:.15s;box-shadow:0 6px 18px #ff5c8a33;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff10;box-shadow:none;border:1px solid var(--line)}
+.btn.mint{background:linear-gradient(135deg,#2bc488,#1fa6c9);box-shadow:0 6px 18px #3ddc9733}
+.btn.gold{background:linear-gradient(135deg,#ffbe3d,#ff8a5c);color:#2a1600}
+.btn.sm{padding:6px 12px;font-size:.8rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#ffffff0d;border:1px solid var(--line);color:var(--tx);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.85rem;transition:.15s}
+.chip:hover{border-color:var(--pink2)}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.inp{background:#0d1230;border:1px solid var(--line);color:var(--tx);padding:10px 14px;border-radius:12px;font-size:.92rem;outline:none}
+.inp:focus{border-color:var(--pink)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--mut);cursor:pointer;user-select:none}
+.tog input{accent-color:var(--pink);width:16px;height:16px}
+.say{background:#ffffff14;color:#fff;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:1rem;flex:none;transition:.15s}
+.say:hover{background:var(--sky);transform:scale(1.08)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:#ffffff14;color:var(--mut)}
+.pill.b10{background:#4cc9f022;color:var(--sky)}
+.pill.b11{background:#ffd16622;color:var(--gold)}
+.mut{color:var(--mut)}
+h3{font-size:1.15rem;margin-bottom:8px}
+
+/* HOME */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:2.5rem;line-height:1.15;font-weight:800}
+.hero h1 .jp{display:block;font-size:1.3rem;color:var(--pink2);font-weight:900;letter-spacing:2px;margin-bottom:6px}
+.grad{background:linear-gradient(90deg,var(--gold),var(--pink),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-art{position:relative;height:280px;border-radius:24px;background:linear-gradient(160deg,#ff7aa5 0%,#9b7bff 55%,#4cc9f0 100%);overflow:hidden;box-shadow:0 20px 50px #9b7bff44}
+.hero-art .sun{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff3;right:30px;top:24px}
+.hero-art .fuji{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:150px solid #1b2452}
+.hero-art .snow{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:45px solid #fff}
+.hero-art .floaty{position:absolute;font-size:2.2rem;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.mission{cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.mission:hover{transform:translateY(-4px);border-color:var(--pink)}
+.mission .ic{font-size:2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:10px}
+.mission p{color:var(--mut);font-size:.86rem}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps li{list-style:none;counter-increment:s;position:relative;padding-left:38px;min-height:26px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;background:var(--pink);color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+details.card summary{cursor:pointer;font-weight:700}
+details.card[open] summary{margin-bottom:10px}
+table.t{width:100%;border-collapse:collapse;font-size:.88rem}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:#ffffff0d}
+
+/* VOCAB */
+.fc-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-bottom:22px}
+.flip{perspective:1200px;height:300px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.face.front{background:linear-gradient(145deg,#2a3577,#1b2452);border:2px solid var(--line)}
+.face.back{background:linear-gradient(145deg,var(--pink),var(--vio));transform:rotateY(180deg)}
+.face .big{font-family:var(--jp);font-size:3rem;font-weight:900;line-height:1.5}
+.face .mid{font-size:1.6rem;font-weight:800}
+.face .hint{position:absolute;bottom:14px;font-size:.75rem;color:#ffffffaa}
+.face .tagb{position:absolute;top:14px;left:14px}
+.face .learned{position:absolute;top:14px;right:14px;font-size:1.4rem}
+.fc-ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.prog{height:10px;background:#0d1230;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .4s}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;transition:.15s}
+.vitem:hover{border-color:var(--sky)}
+.vitem.ok{border-color:var(--mint);background:linear-gradient(135deg,#1b3b45,var(--card))}
+.vitem .w{flex:1;min-width:0}
+.vitem .w .j{font-family:var(--jp);font-weight:700;font-size:1.15rem}
+.vitem .w .ro{font-size:.75rem;color:var(--sky)}
+.vitem .w .ar{font-size:.8rem;color:var(--mut)}
+.chk{background:#ffffff10;color:var(--mut);width:28px;height:28px;border-radius:8px;font-size:.9rem}
+.vitem.ok .chk{background:var(--mint);color:#0d1230}
+
+/* LAB */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.subtabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-weight:700;font-size:.88rem}
+.subtabs button.on{color:#fff;border-color:var(--sky);background:linear-gradient(135deg,#1f4f7a,#24306b);box-shadow:0 0 0 3px #4cc9f033}
+.sub{display:none}.sub.on{display:block;animation:fade .35s}
+.gram{border-left:4px solid var(--sky)}
+.gram.b11{border-left-color:var(--gold)}
+.formula{font-family:var(--jp);font-size:1.15rem;font-weight:700;background:#0d1230;padding:10px 14px;border-radius:12px;margin:8px 0;display:inline-block}
+.formula em{font-style:normal;color:var(--pink2)}
+.ex{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.ex .j{font-family:var(--jp);font-size:1.05rem;font-weight:700}
+.ex .ar{font-size:.82rem;color:var(--mut)}
+.ex .ro{font-size:.78rem;color:var(--sky)}
+.note{background:#ffd16614;border:1px solid #ffd16644;color:#ffe9b0;padding:10px 12px;border-radius:12px;font-size:.85rem;margin-top:8px}
+.room{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;aspect-ratio:1/1;max-width:380px;margin:auto;background:repeating-linear-gradient(45deg,#1a2350,#1a2350 14px,#1d275a 14px,#1d275a 28px);padding:10px;border-radius:22px;border:2px solid var(--line)}
+.cell{border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.6rem;position:relative;background:#ffffff06;border:1px dashed #ffffff15}
+.cell.center{background:#ffffff14;border:2px solid var(--sky);font-size:4rem}
+.cell small{font-size:.75rem;font-family:var(--jp);color:var(--mut);font-weight:700}
+.cell .inside{position:absolute;font-size:1.7rem;bottom:8px;right:8px;filter:drop-shadow(0 0 6px #fff)}
+.pop{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.qbox{font-family:var(--jp);font-size:1.4rem;font-weight:700;background:#0d1230;border-radius:16px;padding:14px 18px;margin:10px 0;display:flex;gap:10px;align-items:center}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--pink);text-align:center;color:var(--gold);margin:0 4px}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.opt{background:var(--card2);color:var(--tx);border:2px solid var(--line);padding:12px;border-radius:14px;font-family:var(--jp);font-weight:700;font-size:1.1rem;transition:.15s;text-align:center}
+.opt:hover{border-color:var(--sky);transform:translateY(-2px)}
+.opt.sel{border-color:var(--pink);background:#ff5c8a22}
+.opt.right{border-color:var(--mint);background:#3ddc9730}
+.opt.wrong{border-color:var(--red);background:#ff5d5d30;animation:shake .4s}
+.opt .ro{display:block;font-family:Poppins;font-size:.72rem;color:var(--sky);font-weight:600}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{padding:12px 14px;border-radius:14px;margin-top:10px;font-weight:600;display:none}
+.feedback.show{display:block;animation:fade .3s}
+.feedback.ok{background:#3ddc9722;border:1px solid var(--mint)}
+.feedback.no{background:#ff5d5d22;border:1px solid var(--red)}
+.items-show{font-size:2.6rem;letter-spacing:4px;text-align:center;background:#0d1230;border-radius:18px;padding:16px;min-height:100px;line-height:1.4}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:10px;border-radius:14px}
+.tiles.ans{background:#0d1230;border:2px dashed var(--line)}
+.tile{background:linear-gradient(135deg,#2e3b85,#26306b);color:#fff;font-family:var(--jp);font-weight:700;font-size:1.15rem;padding:10px 14px;border-radius:12px;border:1px solid #4a5aa8;transition:.15s;box-shadow:0 4px 0 #141a40}
+.tile:hover{transform:translateY(-2px)}
+.ctbl td,.ctbl th{text-align:center!important;font-family:var(--jp);cursor:pointer}
+.ctbl td:hover{background:#4cc9f022}
+.scorebox{display:flex;gap:10px;flex-wrap:wrap}
+.scorebox .s{background:#0d1230;padding:8px 14px;border-radius:12px;font-weight:700;font-size:.85rem}
+
+/* KAIWA */
+.kaiwa-box{max-height:520px;overflow:auto;padding:6px}
+.line{display:flex;gap:10px;margin:12px 0;align-items:flex-end;animation:fade .35s}
+.line.r{flex-direction:row-reverse}
+.line .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;flex:none;background:var(--card2);border:2px solid var(--line)}
+.bubble{max-width:75%;background:var(--card2);border:1px solid var(--line);padding:10px 14px;border-radius:18px 18px 18px 4px;position:relative}
+.line.r .bubble{border-radius:18px 18px 4px 18px;background:linear-gradient(135deg,#3a2a6e,#2a2f6e)}
+.bubble .nm{font-size:.72rem;color:var(--pink2);font-weight:700;font-family:var(--jp)}
+.bubble .j{font-family:var(--jp);font-size:1.15rem;font-weight:700}
+.bubble .ro{font-size:.78rem;color:var(--sky)}
+.bubble .ar{font-size:.8rem;color:var(--mut);font-style:italic}
+.bubble .say{position:absolute;top:-12px;right:-12px;width:30px;height:30px;font-size:.85rem;background:var(--sky)}
+.line.now .bubble{box-shadow:0 0 0 3px var(--gold);}
+.rp-opts{display:grid;gap:8px;margin-top:10px}
+.rp-opts .opt{text-align:left;font-size:1rem}
+.situ{background:linear-gradient(145deg,#ff7aa5,#9b7bff);border-radius:22px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.situ .emo{font-size:3.2rem;position:absolute;right:18px;top:10px;opacity:.9}
+.situ h3{font-size:1.4rem}
+.kw{display:inline-block;background:#ffffff2a;padding:4px 10px;border-radius:10px;margin:3px;font-family:var(--jp);font-weight:700}
+.timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.rec{background:linear-gradient(135deg,#ff3d3d,#ff8a5c)!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #ff3d3d33}}
+
+/* GAME */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:auto}
+.mc{aspect-ratio:4/3;perspective:800px;cursor:pointer}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.open .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;text-align:center;padding:6px}
+.mc .f{background:linear-gradient(135deg,var(--pink),var(--vio));font-size:1.8rem}
+.mc .b{background:var(--card2);border:2px solid var(--sky);transform:rotateY(180deg);font-size:.9rem;font-weight:700}
+.mc .b.jpf{font-family:var(--jp);font-size:1.15rem}
+.mc.done .b{border-color:var(--mint);background:#1e4a45}
+.kilat-word{font-family:var(--jp);font-size:3rem;font-weight:900;text-align:center}
+.kilat-mean{font-size:1.5rem;text-align:center;font-weight:700;color:var(--gold)}
+
+/* QUIZ */
+.qz{max-width:760px;margin:auto}
+.tbar{height:10px;background:#0d1230;border-radius:9px;overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold),var(--red));transition:width 1s linear}
+.qq{font-size:1.25rem;font-weight:700;margin:14px 0;line-height:1.7}
+.qq .jp{font-size:1.4rem}
+.ring{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:10px auto;background:conic-gradient(var(--mint) calc(var(--p)*1%),#0d1230 0)}
+.ring b{width:136px;height:136px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2.6rem}
+.rev{padding:10px;border-radius:12px;margin:6px 0;font-size:.88rem;background:#0d1230}
+.rev.ok{border-left:4px solid var(--mint)}.rev.no{border-left:4px solid var(--red)}
+
+/* LKPD */
+.lkpd{background:#fbfaf7;color:#1d2240;border-radius:22px;padding:28px;max-width:900px;margin:auto;box-shadow:0 20px 50px #0006}
+.lkpd h2{color:#1d2240}
+.lk-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #1d2240;padding-bottom:12px;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.lk-head .t1{font-size:1.5rem;font-weight:800}
+.lk-head .badge{background:#1d2240;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;font-size:.8rem}
+.ident{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.ident label{font-size:.8rem;font-weight:700}
+.ident input{width:100%;border:none;border-bottom:2px solid #1d2240;background:transparent;padding:6px 2px;font-size:.95rem;outline:none;color:#1d2240}
+.lk-box{border:2px solid #1d2240;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff}
+.lk-box h4{margin-bottom:6px}
+.stim{background:linear-gradient(135deg,#fff4f7,#eef7ff);border:2px dashed #ff5c8a;border-radius:16px;padding:16px;margin:20px 0 10px}
+.stim .lab{display:inline-block;background:#ff5c8a;color:#fff;font-weight:800;padding:4px 12px;border-radius:999px;font-size:.78rem;margin-bottom:8px}
+.lkpd ruby rt{color:#d6336c}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:460px;margin:10px auto;background:#9aa3b5;padding:6px;border-radius:12px}
+.map div{background:#fff;border-radius:8px;text-align:center;padding:10px 4px;font-family:var(--jp);font-weight:700;font-size:.92rem;position:relative;min-height:84px}
+.map div b{display:block;font-size:1.8rem}
+.map .extra{font-size:1rem;display:block}
+.lkpd .jtxt{font-family:var(--jp);font-size:1.1rem;line-height:2.3;background:#fff;padding:14px;border-radius:12px;border:1px solid #ddd}
+.lq{border:1px solid #d9dbe6;border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff;transition:.2s}
+.lq.ok{border-color:#2bc488;background:#effcf6}
+.lq.bad{border-color:#ff5d5d;background:#fff4f4}
+.lq-h{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.qn{background:#1d2240;color:#fff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800}
+.tag{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#e8ebff;color:#3b47a8}
+.tag.lv{background:#ffe8ef;color:#c2255c}
+.lq-q{font-weight:600;margin-bottom:8px}
+.lq-q .jp,.lq .jp{font-size:1.08rem}
+.lq label.o{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;cursor:pointer;font-family:var(--jp);font-weight:700}
+.lq label.o:hover{background:#f2f3fa}
+.lq input[type=radio],.lq input[type=checkbox]{accent-color:#ff5c8a;margin-top:5px;width:16px;height:16px;flex:none}
+.lq table{width:100%;border-collapse:collapse;font-size:.92rem}
+.lq td,.lq th{border:1px solid #d9dbe6;padding:7px;text-align:center}
+.lq td:first-child{text-align:left;font-family:var(--jp);font-weight:700}
+.lq select,.lq input[type=text],.lq textarea{border:1.5px solid #b9bed6;border-radius:9px;padding:8px;font-size:.95rem;background:#fff;color:#1d2240}
+.lq textarea{width:100%;min-height:130px;font-family:var(--jp)}
+.lq .fb{margin-top:8px;font-size:.88rem;font-weight:600;display:none}
+.lq .fb.show{display:block}
+.model{background:#f4f6ff;border-left:4px solid #3b47a8;padding:10px;border-radius:8px;font-family:var(--jp);margin-top:8px}
+.lk-res{background:#1d2240;color:#fff;border-radius:16px;padding:16px;text-align:center;display:none;margin:14px 0}
+.lk-res.show{display:block}
+.refl{display:flex;gap:10px;flex-wrap:wrap}
+.refl label{border:2px solid #d9dbe6;border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:600}
+.refl input{display:none}
+.refl input:checked+span{color:#c2255c}
+.refl label:has(input:checked){border-color:#ff5c8a;background:#fff0f5}
+.lkpd table.t th,.lkpd table.t td{border-color:#c9cde0}
+.lkpd table.t th{background:#eef0fa}
+
+/* misc */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;color:#0d1230;padding:12px 20px;border-radius:14px;font-weight:700;z-index:100;transition:.35s;box-shadow:0 10px 30px #0008;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.xpfly{position:fixed;z-index:120;font-weight:800;color:var(--gold);font-size:1.3rem;pointer-events:none;animation:fly 1.2s forwards;text-shadow:0 2px 8px #000}
+@keyframes fly{to{transform:translateY(-70px);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:110}
+.modal{position:fixed;inset:0;background:#000a;z-index:90;display:none;place-items:center;padding:16px}
+.modal.show{display:grid}
+.modal .card{max-width:560px;width:100%;max-height:85vh;overflow:auto}
+.bdg{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:#0d1230;margin:6px 0;opacity:.45;filter:grayscale(1)}
+.bdg.got{opacity:1;filter:none;border:1px solid var(--gold)}
+.bdg .i{font-size:1.8rem}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+.sync{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;background:#ffffff12;color:var(--mut)}
+.sync.on{background:#3ddc9722;color:var(--mint)}
+.sync i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.idrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0;text-align:left}
+.idrow label{font-size:.75rem;color:var(--mut);font-weight:700}
+.idrow .inp{width:100%}
+#sendOv{position:fixed;inset:0;background:#000b;z-index:130;display:none;place-items:center;padding:16px}
+#sendOv.show{display:grid}
+#sendOv .card{max-width:420px;text-align:center}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #ffffff22;border-top-color:var(--pink);animation:sp 1s linear infinite;margin:10px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.gs{width:100%;height:180px;background:#0d1230;color:#bfe8ff;border:1px solid var(--line);border-radius:12px;font-family:Consolas,monospace;font-size:.75rem;padding:10px}
+.lkpd input:disabled,.lkpd select:disabled,.lkpd textarea:disabled{opacity:.85;cursor:not-allowed}
+
+@media(max-width:860px){
+  .hero,.fc-wrap{grid-template-columns:1fr}
+  .hero h1{font-size:1.9rem}
+  .hero-art{height:200px}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  .nav button{white-space:nowrap}
+  .mem{grid-template-columns:repeat(3,1fr)}
+  .face .big{font-size:2.3rem}
+  .lkpd{padding:16px}
+}
+@media print{
+  body{background:#fff!important;color:#000}
+  .topbar,#petals,#confetti,#toast,.no-print,footer,.modal{display:none!important}
+  .sec{display:none!important}.sec.active{display:block!important}
+  main{padding:0}
+  .lkpd{box-shadow:none;padding:0;max-width:100%}
+  .lq,.lk-box,.stim{break-inside:avoid}
+  .card{background:#fff!important;color:#000;box-shadow:none;border:1px solid #999}
+  .ring b{background:#fff}
+}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <div class="tb-in">
+    <div class="logo" data-go="home"><div class="torii">⛩️</div><div>日本語ラボ<small>MNN Bab 10 & 11</small></div></div>
+    <nav class="nav">
+      <button data-go="home" class="on">🏠 Beranda</button>
+      <button data-go="vocab">📚 Kosakata</button>
+      <button data-go="lab">🧪 Lab</button>
+      <button data-go="kaiwa">💬 Kaiwa</button>
+      <button data-go="game">🎮 Arena</button>
+      <button data-go="quiz">📝 Quiz</button>
+      <button data-go="lkpd">📋 LKPD</button>
+    </nav>
+    <div class="player" id="playerChip" title="Lihat lencana">
+      <div class="ava" id="pAva">?</div>
+      <div class="pinfo"><b id="pName">Siswa</b> · <span id="pLv">Lv 1</span><div class="mut" id="pTitle" style="font-size:.68rem">初心者 Shoshinsha</div><div class="xpbar"><i id="pXp"></i></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="sec active" id="home">
+  <div class="hero">
+    <div>
+      <h1><span class="jp">みんなの日本語 · だい10・11か</span>Virtual Lab <span class="grad">Bahasa Jepang</span> Kelas XII</h1>
+      <p class="mut" style="margin:12px 0 18px">Hafalkan kosakata, kuasai pola <b class="jp">あります・います</b>, posisi benda, kata bantu bilangan, lalu praktikkan dalam <b>kaiwa</b> nyata. Kumpulkan XP, naik level, dan raih semua lencana! 🏅</p>
+      <div class="toolbar">
+        <input class="inp" id="nameInp" placeholder="Tulis nama panggilanmu…" maxlength="20" style="flex:1;min-width:180px">
+        <button class="btn" id="nameBtn">🚀 Mulai Belajar</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="sun"></div><div class="fuji"></div><div class="snow"></div>
+      <div class="floaty" style="left:8%;top:14%">🐈</div>
+      <div class="floaty" style="left:30%;top:40%;animation-delay:.6s">📦</div>
+      <div class="floaty" style="right:12%;bottom:20%;animation-delay:1.2s">📮</div>
+      <div class="floaty" style="left:12%;bottom:12%;animation-delay:.3s">🍎</div>
+      <div class="floaty" style="right:30%;top:12%;animation-delay:.9s">🌸</div>
+    </div>
+  </div>
+
+  <h3>🎯 Misi Belajarmu</h3>
+  <div class="grid g3" style="margin-bottom:22px">
+    <div class="card mission" data-go="vocab"><div class="ic" style="background:#4cc9f022">📚</div><h3>1 · Kosakata</h3><p>Flashcard 3D + audio native. Tandai kata yang sudah hafal.</p></div>
+    <div class="card mission" data-go="lab"><div class="ic" style="background:#3ddc9722">🧪</div><h3>2 · Lab Pola Kalimat</h3><p>Ruang Posisi, Mesin Bilangan, & Penyusun Kalimat interaktif.</p></div>
+    <div class="card mission" data-go="kaiwa"><div class="ic" style="background:#ff5c8a22">💬</div><h3>3 · Kaiwa Lab</h3><p>Simak, rekam suaramu, role-play, & tantangan kaiwa kreatif berpasangan.</p></div>
+    <div class="card mission" data-go="game"><div class="ic" style="background:#9b7bff22">🎮</div><h3>4 · Arena Game</h3><p>Game memori & Kilat 30 detik untuk menguji kecepatan hafalan.</p></div>
+    <div class="card mission" data-go="quiz"><div class="ic" style="background:#ffd16622">📝</div><h3>5 · Quiz Akhir</h3><p>20 soal acak berwaktu dengan pembahasan & skor.</p></div>
+    <div class="card mission" data-go="lkpd"><div class="ic" style="background:#ff8a5c22">📋</div><h3>6 · LKPD AKM/HOTS</h3><p>Soal stimulus berbasis AKM/TKA: denah, teks, tabel tarif pos. Bisa dicetak.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>🎓 Tujuan Pembelajaran</h3>
+      <ol class="steps">
+        <li>Mengidentifikasi & melafalkan kosakata Bab 10 (benda, tempat, posisi) dan Bab 11 (bilangan, keluarga, periode waktu) dengan tepat.</li>
+        <li>Membedakan penggunaan <b class="jp">あります</b> (benda mati) dan <b class="jp">います</b> (makhluk hidup).</li>
+        <li>Menjelaskan letak benda/tempat dengan pola <b class="jp">N1の N2(posisi)に</b>.</li>
+        <li>Menggunakan kata bantu bilangan <b class="jp">〜つ・〜にん・〜まい・〜だい・〜かい</b> secara tepat.</li>
+        <li>Melakukan kaiwa menanyakan letak barang di toko & mengirim paket di kantor pos.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>🗺️ Alur Belajar yang Disarankan</h3>
+      <ol class="steps">
+        <li><b>Pemanasan</b> – Flashcard kosakata (10 menit). Target: 20 kata hafal.</li>
+        <li><b>Eksplorasi</b> – Baca "Pola Kalimat", lalu main Ruang Posisi & Mesin Bilangan.</li>
+        <li><b>Latihan</b> – Penyusun Kalimat & Game Arena.</li>
+        <li><b>Praktik</b> – Kaiwa: simak → rekam → role-play → kaiwa kreatif berpasangan.</li>
+        <li><b>Evaluasi</b> – Quiz akhir + LKPD AKM/HOTS.</li>
+      </ol>
+    </div>
+  </div>
+
+  <details class="card" style="margin-top:14px">
+    <summary>👩‍🏫 Panduan untuk Guru (klik untuk membuka)</summary>
+    <table class="t">
+      <tr><th>Waktu</th><th>Kegiatan (2 × 45 menit)</th><th>Fitur</th></tr>
+      <tr><td>10'</td><td>Apersepsi: tanya "Di kamarmu ada apa saja?" Tampilkan Ruang Posisi di proyektor.</td><td>Lab › Ruang Posisi</td></tr>
+      <tr><td>15'</td><td>Siswa belajar mandiri kosakata, kompetisi "kata hafal" terbanyak.</td><td>Kosakata</td></tr>
+      <tr><td>20'</td><td>Penjelasan pola + latihan Lab (individu).</td><td>Lab</td></tr>
+      <tr><td>20'</td><td>Kaiwa berpasangan: role-play lalu kartu situasi (presentasi 2–3 pasang).</td><td>Kaiwa</td></tr>
+      <tr><td>10'</td><td>Game Kilat sebagai ice-breaker kompetitif.</td><td>Arena</td></tr>
+      <tr><td>15'</td><td>Quiz akhir; LKPD sebagai tugas/asesmen (cetak/PDF).</td><td>Quiz, LKPD</td></tr>
+    </table>
+    <p class="mut" style="margin-top:8px;font-size:.85rem">📤 Jawaban Quiz & LKPD dapat langsung masuk ke Google Spreadsheet Anda — atur di <b>"Pengaturan Guru"</b> di bawah.</p>
+    <p class="mut" style="margin-top:8px;font-size:.85rem">💡 Audio memakai suara Bahasa Jepang dari browser/perangkat (paling bagus di Chrome/Edge). Progres XP tersimpan otomatis di perangkat masing-masing siswa. Fitur rekam suara memerlukan izin mikrofon.</p>
+  </details>
+
+  <details class="card" style="margin-top:14px" id="teacherBox">
+    <summary>⚙️ Pengaturan Guru: Hubungkan ke Google Spreadsheet <span class="sync" id="syncHome" style="margin-left:8px"><i></i>Belum terhubung</span></summary>
+    <ol class="steps" style="font-size:.9rem;margin-bottom:12px">
+      <li>Buat <b>Google Spreadsheet</b> baru (sheets.new), beri nama mis. "Nilai Nihongo XII".</li>
+      <li>Klik <b>Ekstensi › Apps Script</b>. Hapus isinya, lalu tempel kode di bawah (tombol <b>Salin Kode</b>), kemudian <b>Simpan</b>.</li>
+      <li>Pilih fungsi <b>setup</b> › klik <b>Jalankan</b> › izinkan akses (Lanjutan › Buka proyek › Izinkan).</li>
+      <li>Klik <b>Terapkan › Deployment baru</b> › roda gigi › <b>Aplikasi web</b>. Jalankan sebagai: <b>Saya</b>. Akses: <b>Siapa saja</b>. Klik Terapkan, salin <b>URL …/exec</b>.</li>
+      <li>Tempel URL di kotak bawah › <b>Tes Koneksi</b> › <b>⬇️ Unduh File Siswa</b>. Bagikan file hasil unduhan itu ke siswa (URL sudah tertanam).</li>
+    </ol>
+    <textarea class="gs" id="gsCode" readonly></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><button class="btn sm" id="gsCopy">📋 Salin Kode Apps Script</button><button class="btn ghost sm" id="gsDown">⬇️ Unduh Code.gs</button></div>
+    <label class="mut" style="font-size:.85rem;font-weight:700">URL Aplikasi Web (berakhiran /exec)</label>
+    <input class="inp" id="urlInp" placeholder="https://script.google.com/macros/s/……/exec" style="width:100%;margin:6px 0">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn mint sm" id="urlSave">💾 Simpan di perangkat ini</button><button class="btn ghost sm" id="urlTest">🔌 Tes Koneksi</button><button class="btn gold sm" id="urlBuild">⬇️ Unduh File Siswa (URL tertanam)</button><button class="btn ghost sm" id="urlClear">✕ Putuskan</button></div>
+    <p class="mut" id="urlMsg" style="font-size:.85rem;margin-top:8px"></p>
+    <div class="note">📊 Di spreadsheet akan muncul sheet <b>LKPD</b>, <b>Quiz</b>, dan <b>Rekap</b>. Jawaban benar/salah diberi warna otomatis. Isi kolom <b>Nilai Uraian 14 & 15</b> (0–100) dan <b>Nilai Akhir</b> akan langsung terhitung (70% objektif + 30% uraian). Menu <b>🌸 Lab Nihongo › Perbarui Rekap</b> membuat rekap per kelas + analisis tingkat kesukaran tiap soal.</div>
+  </details>
+</section>
+
+<!-- ================= VOCAB ================= -->
+<section class="sec" id="vocab">
+  <div class="sec-head"><h2>📚 Kosakata · ことば</h2><p>Klik kartu untuk membalik. Tekan 🔊 untuk mendengar. Tandai ✓ jika sudah hafal (+5 XP).</p></div>
+  <div class="toolbar">
+    <div class="chips" id="vBabChips">
+      <button class="chip on" data-b="all">Semua</button>
+      <button class="chip" data-b="10">Bab 10</button>
+      <button class="chip" data-b="11">Bab 11</button>
+      <button class="chip" data-b="left">Belum hafal</button>
+    </div>
+    <input class="inp" id="vSearch" placeholder="🔍 Cari kata / arti…" style="flex:1;min-width:160px">
+    <label class="tog"><input type="checkbox" id="tgFuri" checked> Furigana</label>
+    <label class="tog"><input type="checkbox" id="tgRo" checked> Romaji</label>
+  </div>
+  <div class="fc-wrap">
+    <div>
+      <div class="flip" id="flip"><div class="inner">
+        <div class="face front" id="fcFront"></div>
+        <div class="face back" id="fcBack"></div>
+      </div></div>
+      <div class="fc-ctrl">
+        <button class="btn ghost" id="fcPrev">⬅</button>
+        <button class="btn mint" id="fcSay">🔊 Dengar</button>
+        <button class="btn gold" id="fcLearn">✓ Hafal</button>
+        <button class="btn ghost" id="fcShuf">🔀</button>
+        <button class="btn ghost" id="fcNext">➡</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📊 Progres Hafalanmu</h3>
+      <p class="mut" id="vProgTxt" style="font-size:.9rem">0 / 0 kata</p>
+      <div class="prog" style="margin:8px 0 16px"><i id="vProg"></i></div>
+      <div class="chips" style="margin-bottom:12px">
+        <button class="chip on" data-dir="jpid">🇯🇵 → 🇮🇩</button>
+        <button class="chip" data-dir="idjp">🇮🇩 → 🇯🇵</button>
+      </div>
+      <p class="mut" style="font-size:.85rem">🧠 <b>Tips hafalan:</b> Ucapkan keras-keras 3×, bayangkan bendanya, lalu buat 1 kalimat. Mode 🇮🇩→🇯🇵 melatih ingatan aktif (lebih ampuh!).</p>
+      <div class="note">⌨️ Pintasan: <b>Spasi</b> = balik kartu, <b>←/→</b> = pindah, <b>Enter</b> = tandai hafal.</div>
+    </div>
+  </div>
+  <div class="vgrid" id="vList"></div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section class="sec" id="lab">
+  <div class="sec-head"><h2>🧪 Laboratorium Pola Kalimat</h2><p>Pahami polanya, lalu uji di eksperimen interaktif. Setiap jawaban benar = +10 XP.</p></div>
+  <div class="subtabs" id="labTabs">
+    <button class="on" data-sub="lpola">📖 Pola Kalimat</button>
+    <button data-sub="lroom">🏠 Ruang Posisi</button>
+    <button data-sub="lctr">🔢 Mesin Bilangan</button>
+    <button data-sub="lsent">🧩 Penyusun Kalimat</button>
+  </div>
+
+  <div class="sub on" id="lpola">
+    <div class="chips" style="margin-bottom:14px" id="polaChips"><button class="chip on" data-p="10">Bab 10</button><button class="chip" data-p="11">Bab 11</button><button class="chip" data-p="ctr">Tabel Bilangan</button></div>
+    <div class="grid g2" id="polaBox"></div>
+  </div>
+
+  <div class="sub" id="lroom">
+    <div class="grid g2">
+      <div class="card"><div class="room" id="room"></div><p class="mut" style="text-align:center;font-size:.78rem;margin-top:8px">Kiri/kanan dilihat dari sudut pandangmu.</p></div>
+      <div class="card">
+        <div class="scorebox"><span class="s">✅ Benar: <span id="rOk">0</span></span><span class="s">🔥 Beruntun: <span id="rStreak">0</span></span></div>
+        <div id="roomQ"></div>
+        <div class="feedback" id="roomFb"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="roomCheck">Cek Jawaban</button><button class="btn ghost" id="roomNext">Soal Baru ➡</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="lctr">
+    <div class="grid g2">
+      <div class="card"><div class="items-show" id="ctrItems"></div><p class="mut" style="text-align:center;margin-top:8px" id="ctrName"></p></div>
+      <div class="card">
+        <div class="scorebox"><span class="s">✅ Benar: <span id="cOk">0</span></span><span class="s">🔥 Beruntun: <span id="cStreak">0</span></span></div>
+        <div class="qbox" id="ctrQ"></div>
+        <div class="optgrid" id="ctrOpts"></div>
+        <div class="feedback" id="ctrFb"></div>
+        <button class="btn ghost" id="ctrNext" style="margin-top:10px">Soal Baru ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="lsent">
+    <div class="card">
+      <div class="toolbar" style="justify-content:space-between"><div class="scorebox"><span class="s">Soal <span id="sNo">1</span>/<span id="sTot">12</span></span><span class="s">✅ <span id="sOk">0</span></span></div><span class="pill" id="sTag"></span></div>
+      <h3>🇮🇩 <span id="sId"></span></h3>
+      <p class="mut" style="font-size:.85rem">Klik potongan kata sesuai urutan yang benar. Klik lagi di kotak jawaban untuk mengembalikan.</p>
+      <div class="tiles ans" id="sAns"></div>
+      <div class="tiles" id="sPool"></div>
+      <div class="feedback" id="sFb"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="sCheck">Cek</button><button class="btn ghost" id="sReset">↺ Ulang</button><button class="btn ghost" id="sHint">💡 Petunjuk</button><button class="btn ghost" id="sNext">Lanjut ➡</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KAIWA ================= -->
+<section class="sec" id="kaiwa">
+  <div class="sec-head"><h2>💬 Kaiwa Lab · かいわ</h2><p>Simak → Tiru (shadowing) → Rekam → Role-play → Kaiwa Kreatif.</p></div>
+  <div class="subtabs" id="kTabs">
+    <button class="on" data-sub="kread">🎧 Simak & Tiru</button>
+    <button data-sub="krole">🎭 Role-play</button>
+    <button data-sub="kfree">🎤 Kaiwa Kreatif</button>
+  </div>
+  <div class="chips" id="dlgChips" style="margin-bottom:14px"></div>
+
+  <div class="sub on" id="kread">
+    <div class="grid" style="grid-template-columns:2fr 1fr">
+      <div class="card"><h3 id="dTitle"></h3><p class="mut" id="dDesc" style="font-size:.85rem"></p><div class="kaiwa-box" id="kLines"></div></div>
+      <div class="card">
+        <h3>🎛️ Kontrol</h3>
+        <div style="display:grid;gap:8px">
+          <button class="btn mint" id="kPlay">▶ Putar Semua</button>
+          <button class="btn ghost" id="kStop">⏹ Berhenti</button>
+          <label class="tog"><input type="checkbox" id="kRo" checked> Romaji</label>
+          <label class="tog"><input type="checkbox" id="kAr" checked> Arti</label>
+          <label class="tog"><input type="checkbox" id="kFu" checked> Furigana</label>
+          <label class="mut" style="font-size:.82rem">Kecepatan: <b id="rateTxt">0.85×</b><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85" style="width:100%;accent-color:var(--pink)"></label>
+        </div>
+        <hr style="border-color:var(--line);margin:14px 0">
+        <h3>🎙️ Rekam Suaramu</h3>
+        <p class="mut" style="font-size:.82rem">Tiru satu kalimat, rekam, lalu bandingkan dengan audio asli.</p>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="recBtn">🎙️ Rekam</button><button class="btn ghost" id="recPlay" disabled>▶ Putar</button></div>
+        <div class="note">💡 Perhatikan: <b class="jp">は</b> dibaca "wa", <b class="jp">へ</b> dibaca "e", vokal panjang <b class="jp">こうくうびん</b> = kō-kū-bin.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="krole">
+    <div class="card">
+      <h3>🎭 Pilih peranmu</h3>
+      <p class="mut" style="font-size:.85rem">Lawan bicara akan berbicara otomatis. Saat giliranmu, pilih kalimat yang tepat, lalu ucapkan keras-keras!</p>
+      <div class="chips" id="roleChips" style="margin:10px 0"></div>
+      <div class="kaiwa-box" id="rpLines"></div>
+      <div class="rp-opts" id="rpOpts"></div>
+      <div class="feedback" id="rpFb"></div>
+    </div>
+  </div>
+
+  <div class="sub" id="kfree">
+    <div class="grid g2">
+      <div>
+        <div class="situ" id="situ"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold" id="situDraw">🎲 Ambil Kartu Situasi</button></div>
+      </div>
+      <div class="card">
+        <h3>⏱️ Timer Kaiwa</h3>
+        <div class="timer" id="fTimer">01:30</div>
+        <div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn mint" id="fStart">▶ Mulai</button><button class="btn ghost" id="fReset">↺ Reset</button></div>
+        <h3 style="margin-top:10px">✅ Checklist Penilaian Teman</h3>
+        <div id="fCheck" style="display:grid;gap:6px"></div>
+        <button class="btn" id="fDone" style="margin-top:12px">🎉 Selesai Kaiwa (+XP)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section class="sec" id="game">
+  <div class="sec-head"><h2>🎮 Arena Game</h2><p>Latih ingatan dan kecepatanmu. Kalahkan rekor teman sekelas!</p></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>🎴 Game Memori (Pasangkan Kata & Arti)</h3>
+      <div class="toolbar"><select class="inp" id="mBab"><option value="all">Semua bab</option><option value="10">Bab 10</option><option value="11">Bab 11</option></select><button class="btn" id="mStart">▶ Mulai</button><span class="pill" id="mStat">Langkah 0 · 0 dtk</span></div>
+      <div class="mem" id="mem"><p class="mut">Tekan Mulai untuk mengacak 12 kartu.</p></div>
+    </div>
+    <div class="card">
+      <h3>⚡ Kilat 30 Detik: Benar atau Salah?</h3>
+      <p class="mut" style="font-size:.85rem">Apakah arti kata ini benar? Jawaban salah = −2 detik! Rekor terbaik: <b id="kBest">0</b></p>
+      <div style="display:flex;justify-content:space-between;margin:10px 0"><span class="pill">⏱ <b id="kTime">30</b> dtk</span><span class="pill">⭐ Skor <b id="kScore">0</b></span></div>
+      <div style="background:#0d1230;border-radius:18px;padding:24px;min-height:170px;display:grid;place-items:center">
+        <div><div class="kilat-word" id="kWord">準備OK?</div><div class="kilat-mean" id="kMean">Tekan Mulai</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+        <button class="btn mint" id="kYes" disabled>⭕ Benar (B)</button>
+        <button class="btn" id="kNo" disabled style="background:linear-gradient(135deg,#ff5d5d,#ff8a5c)">❌ Salah (S)</button>
+        <button class="btn gold" id="kStart">▶ Mulai</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="sec" id="quiz">
+  <div class="sec-head"><h2>📝 Quiz Akhir</h2><p>20 soal acak · 25 detik per soal · pembahasan langsung.</p></div>
+  <div class="qz">
+    <div class="card" id="qzStart" style="text-align:center">
+      <div style="font-size:3.5rem">🏆</div>
+      <h3>Siap diuji, <span id="qzName">kamu</span>?</h3>
+      <p class="mut">Soal mencakup kosakata, partikel, あります/います, posisi, kata bantu bilangan, dan respons kaiwa.</p>
+      <div class="idrow"><div><label>Nama lengkap</label><input class="inp" id="qzNm"></div><div><label>Kelas</label><input class="inp" id="qzKl" placeholder="XII IPA 1"></div><div><label>No. Absen</label><input class="inp" id="qzAb" inputmode="numeric"></div></div>
+      <div style="margin-bottom:10px"><span class="sync" id="syncQuiz"><i></i>Mode latihan</span></div>
+      <div class="note" style="text-align:left">📌 KKM 75. Nilai ≥ 80 membuka lencana <b>Juara Quiz</b>. Jawaban cepat dan benar memberi bonus XP! Jika terhubung ke spreadsheet guru, nilaimu <b>otomatis terkirim</b> setelah quiz selesai.</div>
+      <button class="btn" id="qzGo" style="margin-top:14px">▶ Mulai Quiz</button>
+    </div>
+    <div class="card" id="qzPlay" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill" id="qzNum">Soal 1/20</span><span class="pill">⭐ <b id="qzSc">0</b></span><span class="pill">⏱ <b id="qzT">25</b></span></div>
+      <div class="tbar"><i id="qzBar" style="width:100%"></i></div>
+      <div class="qq" id="qzQ"></div>
+      <div class="optgrid" id="qzO" style="grid-template-columns:1fr 1fr"></div>
+      <div class="feedback" id="qzFb"></div>
+      <button class="btn" id="qzNext" style="margin-top:10px;display:none">Lanjut ➡</button>
+    </div>
+    <div class="card" id="qzRes" style="display:none;text-align:center"></div>
+  </div>
+</section>
+
+<!-- ================= LKPD ================= -->
+<section class="sec" id="lkpd">
+  <div class="toolbar no-print" style="justify-content:center">
+    <span class="sync" id="syncLk"><i></i>Mode latihan</span>
+    <button class="btn" id="lkSend">📤 Kirim Jawaban ke Guru</button>
+    <button class="btn mint" id="lkCheck">✅ Periksa Jawaban Objektif</button>
+    <button class="btn gold" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    <button class="btn ghost" id="lkReset">↺ Kosongkan</button>
+  </div>
+  <div class="lkpd" id="lkpdDoc"></div>
+</section>
+</main>
+<footer>日本語ラボ · Virtual Lab Minna no Nihongo Bab 10 & 11 · Untuk pembelajaran Kelas XII SMA · がんばって！🌸</footer>
+
+<div id="toast"></div>
+<div id="sendOv"><div class="card" id="sendBox"></div></div>
+<div class="modal" id="bModal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🏅 Lencana & Profil</h3><button class="btn ghost sm" id="bClose">✕</button></div><div id="bList"></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn ghost sm" id="bRename">✏️ Ganti nama</button><button class="btn ghost sm" id="bResetAll">🗑️ Reset progres</button></div></div></div>
+
+<script>
+/* ======================= KONFIGURASI SPREADSHEET =======================
+   Guru: tempel URL Aplikasi Web Apps Script di antara tanda kutip berikut,
+   atau gunakan menu "Pengaturan Guru" › "Unduh File Siswa".            */
+const SHEET_URL_EMBED = /*SHEET_URL*/""/*END*/;
+const PAGE_SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const GS_CODE = "/**\n * =====================================================================\n *  LAB NIHONGO · MNN Bab 10 & 11 — PENERIMA JAWABAN SISWA\n *  Tempel seluruh kode ini di Google Sheet: Ekstensi > Apps Script\n * =====================================================================\n *  LANGKAH SINGKAT:\n *   1. Simpan (ikon disket), lalu pilih fungsi \"setup\" > Jalankan > izinkan akses.\n *   2. Terapkan > Deployment baru > ikon roda gigi > Aplikasi web\n *        - Jalankan sebagai : Saya\n *        - Yang memiliki akses : Siapa saja\n *   3. Salin URL yang berakhiran /exec, tempel di menu\n *      \"Pengaturan Guru\" pada file HTML Lab Nihongo.\n * =====================================================================\n */\n\nvar SHEETS = { lkpd: 'LKPD', quiz: 'Quiz' };\nvar KKM = 75;\nvar EXTRA_LKPD = ['Nilai Uraian 14', 'Nilai Uraian 15', 'Nilai Akhir', 'Catatan Guru'];\n\nfunction doGet() {\n  return out_({ ok: true, msg: 'Penerima jawaban Lab Nihongo AKTIF ✅' });\n}\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    var data = JSON.parse(e.postData.contents);\n    var name = SHEETS[data.type];\n    if (!name) throw new Error('Jenis data tidak dikenal: ' + data.type);\n    var rec = data.record || {};\n    rec['Waktu'] = new Date();\n\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sh = ss.getSheetByName(name) || ss.insertSheet(name);\n\n    // --- header dinamis ---\n    var headers = sh.getLastRow() > 0 ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];\n    headers = headers.filter(function (h) { return h !== ''; });\n    var want = Object.keys(rec).concat(data.type === 'lkpd' ? EXTRA_LKPD : []);\n    if (headers.indexOf('Waktu') < 0) headers.unshift('Waktu');\n    want.forEach(function (k) { if (headers.indexOf(k) < 0) headers.push(k); });\n    sh.getRange(1, 1, 1, headers.length).setValues([headers])\n      .setFontWeight('bold').setBackground('#1d2240').setFontColor('#ffffff').setWrap(true);\n    sh.setFrozenRows(1);\n\n    // --- cegah data ganda (kiriman ulang dengan ID yang sama) ---\n    var idCol = headers.indexOf('ID Kiriman') + 1;\n    if (idCol > 0 && sh.getLastRow() > 1 && rec['ID Kiriman']) {\n      var ids = sh.getRange(2, idCol, sh.getLastRow() - 1, 1).getValues();\n      for (var i = 0; i < ids.length; i++) {\n        if (String(ids[i][0]) === String(rec['ID Kiriman'])) return out_({ ok: true, row: i + 2, duplicate: true });\n      }\n    }\n\n    // --- tulis baris ---\n    var row = headers.map(function (h) {\n      var v = rec[h] === undefined ? '' : rec[h];\n      if (typeof v === 'string' && /^[=+\\-@]/.test(v)) v = \"'\" + v; // amankan dari formula\n      return v;\n    });\n    var r = sh.getLastRow() + 1;\n    sh.getRange(r, 1, 1, row.length).setValues([row]);\n    sh.getRange(r, headers.indexOf('Waktu') + 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');\n\n    // --- warna jawaban ---\n    var bg = row.map(function (v) {\n      var s = String(v);\n      if (s.indexOf('✅') === 0) return '#d9f7e8';\n      if (s.indexOf('❌') === 0) return '#ffe0e0';\n      if (s.indexOf('🟡') === 0) return '#fff4c2';\n      return null;\n    });\n    sh.getRange(r, 1, 1, bg.length).setBackgrounds([bg]);\n\n    // --- nilai objektif berwarna + rumus nilai akhir (LKPD) ---\n    var col = function (h) { return headers.indexOf(h) + 1; };\n    var nilaiCol = data.type === 'lkpd' ? col('Nilai Objektif') : col('Nilai');\n    if (nilaiCol > 0) {\n      var nv = Number(rec[data.type === 'lkpd' ? 'Nilai Objektif' : 'Nilai']);\n      sh.getRange(r, nilaiCol).setFontWeight('bold').setBackground(nv >= KKM ? '#b8f0d2' : '#ffc9c9');\n    }\n    if (data.type === 'lkpd') {\n      var A = function (c) { return sh.getRange(r, c).getA1Notation(); };\n      var o = A(col('Nilai Objektif')), u1 = A(col('Nilai Uraian 14')), u2 = A(col('Nilai Uraian 15'));\n      sh.getRange(r, col('Nilai Akhir')).setFormula(\n        '=IF(COUNT(' + u1 + ',' + u2 + ')=0,\"⏳ isi nilai uraian\",ROUND(0.7*' + o + '+0.3*AVERAGE(' + u1 + ',' + u2 + '),0))'\n      ).setFontWeight('bold');\n      sh.getRange(r, col('Nilai Uraian 14'), 1, 2).setBackground('#fff8e1');\n    }\n    return out_({ ok: true, row: r });\n  } catch (err) {\n    return out_({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\n/* ===================== MENU & REKAP ===================== */\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('🌸 Lab Nihongo')\n    .addItem('📊 Perbarui Rekap & Analisis Soal', 'rekap')\n    .addItem('🛠️ Siapkan Sheet', 'setup')\n    .addToUi();\n}\n\nfunction setup() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  ['LKPD', 'Quiz', 'Rekap'].forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n); });\n  var first = ss.getSheets()[0];\n  if (first.getName() !== 'LKPD' && first.getLastRow() === 0 && ss.getSheets().length > 3) ss.deleteSheet(first);\n  rekap();\n  SpreadsheetApp.getActive().toast('Sheet siap. Lanjutkan: Terapkan > Deployment baru > Aplikasi web', 'Lab Nihongo', 8);\n}\n\nfunction readSheet_(name) {\n  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);\n  if (!sh || sh.getLastRow() < 2) return { h: [], rows: [] };\n  var v = sh.getDataRange().getValues();\n  return { h: v[0], rows: v.slice(1) };\n}\n\nfunction rekap() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Rekap') || ss.insertSheet('Rekap');\n  sh.clear();\n  var out = [['📊 REKAP LAB NIHONGO · MNN Bab 10 & 11', '', '', '', '', '', ''],\n             ['Diperbarui: ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm'), '', '', '', '', '', ''],\n             ['', '', '', '', '', '', '']];\n\n  [['LKPD', 'Nilai Objektif'], ['Quiz', 'Nilai']].forEach(function (cfg) {\n    var d = readSheet_(cfg[0]);\n    out.push(['■ ' + cfg[0] + ' (' + cfg[1] + ')', '', '', '', '', '', '']);\n    out.push(['Kelas', 'Jumlah Kiriman', 'Rata-rata', 'Tertinggi', 'Terendah', 'Tuntas (≥' + KKM + ')', '% Tuntas']);\n    var ki = d.h.indexOf('Kelas'), ni = d.h.indexOf(cfg[1]);\n    var g = {};\n    d.rows.forEach(function (r) {\n      var k = String(r[ki] || '-').toUpperCase().trim(), n = Number(r[ni]);\n      if (isNaN(n)) return;\n      (g[k] = g[k] || []).push(n);\n      (g['SEMUA'] = g['SEMUA'] || []).push(n);\n    });\n    Object.keys(g).sort().forEach(function (k) {\n      var a = g[k], s = a.reduce(function (x, y) { return x + y; }, 0), t = a.filter(function (x) { return x >= KKM; }).length;\n      out.push([k, a.length, Math.round(s / a.length), Math.max.apply(null, a), Math.min.apply(null, a), t, Math.round(t / a.length * 100) + '%']);\n    });\n    if (!Object.keys(g).length) out.push(['(belum ada data)', '', '', '', '', '', '']);\n    out.push(['', '', '', '', '', '', '']);\n  });\n\n  // analisis butir soal LKPD\n  var L = readSheet_('LKPD');\n  out.push(['■ ANALISIS BUTIR SOAL LKPD (tingkat kesukaran)', '', '', '', '', '', '']);\n  out.push(['Soal', 'Benar penuh', 'Sebagian', 'Salah', '% Benar', 'Kategori', 'Saran']);\n  L.h.forEach(function (h, i) {\n    if (!/^Soal \\d+/.test(h)) return;\n    var b = 0, p = 0, s = 0;\n    L.rows.forEach(function (r) {\n      var v = String(r[i]);\n      if (v.indexOf('✅') === 0) b++; else if (v.indexOf('🟡') === 0) p++; else if (v) s++;\n    });\n    var tot = b + p + s, pct = tot ? Math.round((b + p * 0.5) / tot * 100) : 0;\n    var kat = !tot ? '-' : pct >= 70 ? 'Mudah' : pct >= 30 ? 'Sedang' : 'Sukar';\n    out.push([h, b, p, s, pct + '%', kat, kat === 'Sukar' ? 'Bahas ulang di kelas' : kat === 'Sedang' ? 'Beri latihan tambahan' : 'Sudah dikuasai']);\n  });\n\n  sh.getRange(1, 1, out.length, 7).setValues(out);\n  sh.getRange(1, 1).setFontSize(14).setFontWeight('bold');\n  for (var r = 1; r <= out.length; r++) {\n    var c = String(out[r - 1][0]);\n    if (c.indexOf('■') === 0) sh.getRange(r, 1, 1, 7).setFontWeight('bold').setBackground('#ffe0ea');\n    if (c === 'Kelas' || c === 'Soal') sh.getRange(r, 1, 1, 7).setFontWeight('bold').setBackground('#1d2240').setFontColor('#fff');\n  }\n  sh.autoResizeColumns(1, 7);\n}\n";
+/* ======================= UTIL ======================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rb=s=>String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const plain=s=>String(s).replace(/\{([^|}]+)\|([^}]+)\}/g,'$2');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2300)}
+
+/* audio TTS */
+let jaVoice=null, RATE=.85;
+function loadVoices(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(text,o={}){
+  if(!('speechSynthesis' in window)){toast('Browser ini tidak mendukung audio 😢');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(plain(text).replace(/[〜～\[\]]/g,'').replace(/ATM/g,'エーティーエム'));
+  u.lang='ja-JP'; if(jaVoice)u.voice=jaVoice; u.rate=o.rate||RATE; u.pitch=o.pitch||1;
+  if(o.onend)u.onend=o.onend;
+  speechSynthesis.speak(u);
+  if(!jaVoice&&!speak._warn){speak._warn=1;setTimeout(()=>{loadVoices();if(!jaVoice)toast('ℹ️ Suara Jepang belum terpasang di perangkat ini. Coba Chrome/Edge.')},800)}
+}
+function sayThen(text,pitch,cb){let done=false;const fin=()=>{if(done)return;done=true;setTimeout(cb,350)};speak(text,{pitch,onend:fin});setTimeout(fin,1400+plain(text).length*240/RATE*.85)}
+
+/* sound fx */
+let AC;
+function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);if(ok){o.type='sine';o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.1)}else{o.type='square';o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(150,t+.12)}g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start(t);o.stop(t+.33)}catch(e){}}
+
+/* confetti */
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff5c8a','#ffd166','#3ddc97','#4cc9f0','#9b7bff','#fff'];const P=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight/2.5,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,s:Math.random()*8+4,c:pick(cols),r:Math.random()*6}));let f=0;(function an(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.vx*=.99;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<130)requestAnimationFrame(an);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* petals */
+(function(){const w=$('#petals');for(let i=0;i<16;i++){const s=document.createElement('span');s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.transform=`scale(${.5+Math.random()})`;w.appendChild(s)}})();
+
+/* ======================= STATE ======================= */
+const KEY='nihongoLab_MNN1011_v1';
+const S={name:'',xp:0,badges:[],learned:[],labOk:0,stats:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const TITLES=['初心者 Shoshinsha','学生 Gakusei','先輩 Senpai','名人 Meijin','達人 Tatsujin','先生 Sensei'];
+const level=()=>Math.floor(S.xp/150)+1;
+let lastXY={x:innerWidth/2,y:innerHeight/2};
+document.addEventListener('pointerdown',e=>{lastXY={x:e.clientX,y:e.clientY}},true);
+function addXP(n){const lv0=level();S.xp+=n;save();renderPlayer();const f=document.createElement('div');f.className='xpfly';f.textContent='+'+n+' XP';f.style.left=lastXY.x+'px';f.style.top=lastXY.y+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200);if(level()>lv0){confetti();toast(`🎉 Naik ke Level ${level()}! Gelar baru: ${TITLES[Math.min(level()-1,5)]}`)}checkBadges()}
+const BADGES=[
+ {id:'start',ic:'🌸',n:'Langkah Pertama',d:'Dapatkan XP pertamamu',t:()=>S.xp>0},
+ {id:'v20',ic:'📚',n:'Kolektor Kosakata',d:'Tandai 20 kata sudah hafal',t:()=>S.learned.length>=20},
+ {id:'v60',ic:'🧠',n:'Kamus Berjalan',d:'Tandai 60 kata sudah hafal',t:()=>S.learned.length>=60},
+ {id:'lab',ic:'🧪',n:'Ilmuwan Lab',d:'15 jawaban benar di Lab',t:()=>S.labOk>=15},
+ {id:'sent',ic:'🧩',n:'Arsitek Kalimat',d:'Susun 8 kalimat dengan benar',t:()=>(S.stats.sent||0)>=8},
+ {id:'role',ic:'🎭',n:'Aktor Kaiwa',d:'Selesaikan 1 role-play',t:()=>S.stats.role},
+ {id:'free',ic:'🎤',n:'Berani Bicara',d:'Selesaikan kaiwa kreatif',t:()=>S.stats.free},
+ {id:'mem',ic:'🎴',n:'Ingatan Super',d:'Selesaikan game memori',t:()=>S.stats.memory},
+ {id:'kil',ic:'⚡',n:'Secepat Shinkansen',d:'Skor ≥ 15 di Kilat',t:()=>(S.stats.kilat||0)>=15},
+ {id:'quiz',ic:'🏆',n:'Juara Quiz',d:'Nilai quiz ≥ 80',t:()=>(S.stats.quiz||0)>=80},
+ {id:'lkpd',ic:'📋',n:'LKPD Tuntas',d:'Periksa jawaban LKPD',t:()=>S.stats.lkpd},
+ {id:'lv5',ic:'👑',n:'Tatsujin',d:'Capai Level 5',t:()=>level()>=5},
+];
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges.includes(b.id)&&b.t()){S.badges.push(b.id);save();setTimeout(()=>{toast(`${b.ic} Lencana baru: <b>${b.n}</b>!`);confetti()},600)}})}
+function renderPlayer(){const n=S.name||'Siswa';$('#pName').textContent=n;$('#pAva').textContent=n[0].toUpperCase();$('#pLv').textContent='Lv '+level();$('#pTitle').textContent=TITLES[Math.min(level()-1,5)]+' · '+S.xp+' XP';$('#pXp').style.width=(S.xp%150)/1.5+'%';$('#qzName').textContent=n}
+function openBadges(){$('#bList').innerHTML=`<p class="mut">${esc(S.name||'Siswa')} · Level ${level()} · ${S.xp} XP · ${S.learned.length} kata hafal</p>`+BADGES.map(b=>`<div class="bdg ${S.badges.includes(b.id)?'got':''}"><span class="i">${b.ic}</span><div><b>${b.n}</b><div class="mut" style="font-size:.8rem">${b.d}</div></div></div>`).join('');$('#bModal').classList.add('show')}
+$('#playerChip').onclick=openBadges;$('#bClose').onclick=()=>$('#bModal').classList.remove('show');
+$('#bModal').onclick=e=>{if(e.target.id==='bModal')$('#bModal').classList.remove('show')};
+$('#bRename').onclick=()=>{$('#bModal').classList.remove('show');go('home');$('#nameInp').focus()};
+$('#bResetAll').onclick=()=>{if(confirm('Hapus semua progres (XP, lencana, kata hafal)?')){S.xp=0;S.badges=[];S.learned=[];S.labOk=0;S.stats={};save();renderPlayer();renderVocab();openBadges()}};
+$('#nameBtn').onclick=()=>{const v=$('#nameInp').value.trim();if(!v){toast('Tulis namamu dulu ya 😊');return}S.name=v;save();renderPlayer();toast(`ようこそ、${esc(v)}さん！ 🌸`);if(!S.stats.welcome){S.stats.welcome=1;addXP(10)}go('vocab')};
+if(S.name)$('#nameInp').value=S.name;
+
+/* NAV */
+function go(id){$$('.sec').forEach(s=>s.classList.toggle('active',s.id===id));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'});try{speechSynthesis.cancel()}catch(e){};playTok++;if(id==='lkpd'){[['#lkNm',S.full||S.name],['#lkKl',S.kelas],['#lkAb',S.absen]].forEach(([s,v])=>{const e=$(s);if(e&&!e.value&&v&&!e.disabled)e.value=v})}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.closest('.lkpd')){go(g.dataset.go)}const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(s.dataset.say)}});
+
+/* ======================= DATA: VOCAB ======================= */
+const VOCAB=[
+['います','imasu','ada (makhluk hidup: orang, hewan)',10],['あります','arimasu','ada (benda mati, tumbuhan)',10],['いろいろ[な]','iroiro [na]','bermacam-macam',10],
+['{男|おとこ}の{人|ひと}','otoko no hito','laki-laki (dewasa)',10],['{女|おんな}の{人|ひと}','onna no hito','perempuan (dewasa)',10],['{男|おとこ}の{子|こ}','otoko no ko','anak laki-laki',10],['{女|おんな}の{子|こ}','onna no ko','anak perempuan',10],
+['{犬|いぬ}','inu','anjing',10],['{猫|ねこ}','neko','kucing',10],['パンダ','panda','panda',10],['{象|ぞう}','zou','gajah',10],['{木|き}','ki','pohon, kayu',10],['{物|もの}','mono','barang, benda',10],
+['{電池|でんち}','denchi','baterai',10],['{箱|はこ}','hako','kotak',10],['スイッチ','suicchi','saklar',10],['{冷蔵庫|れいぞうこ}','reizouko','kulkas',10],['テーブル','teeburu','meja',10],['ベッド','beddo','tempat tidur',10],['{棚|たな}','tana','rak',10],
+['ドア','doa','pintu',10],['{窓|まど}','mado','jendela',10],['ポスト','posuto','kotak pos',10],['ビル','biru','gedung',10],['ATM','ee-tii-emu','ATM',10],['コンビニ','konbini','minimarket',10],['{公園|こうえん}','kouen','taman',10],['{喫茶店|きっさてん}','kissaten','kedai kopi',10],
+['～{屋|や}','~ya','toko ~',10],['{乗|の}り{場|ば}','noriba','tempat naik (bus, taksi)',10],['{県|けん}','ken','prefektur',10],
+['{上|うえ}','ue','atas',10],['{下|した}','shita','bawah',10],['{前|まえ}','mae','depan',10],['うしろ','ushiro','belakang',10],['{右|みぎ}','migi','kanan',10],['{左|ひだり}','hidari','kiri',10],['{中|なか}','naka','dalam',10],['{外|そと}','soto','luar',10],['{隣|となり}','tonari','sebelah',10],['{近|ちか}く','chikaku','dekat',10],['{間|あいだ}','aida','di antara',10],
+['～や ～[など]','~ya ~ [nado]','~ dan ~ (dan lain-lain)',10],['いちばん {下|した}','ichiban shita','paling bawah',10],['コーナー','koonaa','bagian/pojok (di toko)',10],['ナンプラー','nanpuraa','kecap ikan Thailand',10],['[どうも] すみません','[doumo] sumimasen','terima kasih (maaf merepotkan)',10],
+['いくつ','ikutsu','berapa buah',11],['ひとつ','hitotsu','1 buah',11],['ふたつ','futatsu','2 buah',11],['みっつ','mittsu','3 buah',11],['よっつ','yottsu','4 buah',11],['いつつ','itsutsu','5 buah',11],['むっつ','muttsu','6 buah',11],['ななつ','nanatsu','7 buah',11],['やっつ','yattsu','8 buah',11],['ここのつ','kokonotsu','9 buah',11],['とお','too','10 buah',11],
+['ひとり','hitori','1 orang, sendirian',11],['ふたり','futari','2 orang',11],['～{人|にん}','~nin','~ orang',11],['～{台|だい}','~dai','~ unit (mesin, kendaraan)',11],['～{枚|まい}','~mai','~ lembar (benda tipis)',11],['～{回|かい}','~kai','~ kali',11],
+['りんご','ringo','apel',11],['みかん','mikan','jeruk',11],['サンドイッチ','sandoicchi','sandwich',11],['カレー[ライス]','karee [raisu]','kari (dengan nasi)',11],['アイスクリーム','aisukuriimu','es krim',11],
+['{切手|きって}','kitte','perangko',11],['はがき','hagaki','kartu pos',11],['{封筒|ふうとう}','fuutou','amplop',11],
+['{両親|りょうしん}','ryoushin','orang tua',11],['{兄弟|きょうだい}','kyoudai','saudara kandung',11],['{兄|あに}','ani','kakak laki-laki (sendiri)',11],['お{兄|にい}さん','oniisan','kakak laki-laki (orang lain)',11],['{姉|あね}','ane','kakak perempuan (sendiri)',11],['お{姉|ねえ}さん','oneesan','kakak perempuan (orang lain)',11],['{弟|おとうと}','otouto','adik laki-laki (sendiri)',11],['{弟|おとうと}さん','otoutosan','adik laki-laki (orang lain)',11],['{妹|いもうと}','imouto','adik perempuan (sendiri)',11],['{妹|いもうと}さん','imoutosan','adik perempuan (orang lain)',11],
+['{外国|がいこく}','gaikoku','luar negeri',11],['{留学生|りゅうがくせい}','ryuugakusei','pelajar asing',11],['クラス','kurasu','kelas',11],
+['かかります','kakarimasu','memerlukan (waktu, biaya)',11],['{休|やす}みます','yasumimasu','libur, absen (dari kantor)',11],
+['～{時間|じかん}','~jikan','~ jam (lamanya)',11],['～{週間|しゅうかん}','~shuukan','~ minggu',11],['～か{月|げつ}','~kagetsu','~ bulan',11],['～{年|ねん}','~nen','~ tahun',11],['～ぐらい','~gurai','kira-kira ~',11],['どのくらい','dono kurai','berapa lama / berapa banyak',11],['{全部|ぜんぶ}で','zenbu de','semuanya, totalnya',11],['みんな','minna','semua (orang)',11],['～だけ','~dake','hanya ~',11],
+['かしこまりました','kashikomarimashita','baik (sangat sopan, dari petugas)',11],['いい [お]{天気|てんき}ですね','ii [o]tenki desu ne','cuacanya bagus, ya',11],['お{出|で}かけですか','odekake desu ka','mau pergi?',11],['ちょっと ～まで','chotto ~ made','sebentar ke ~',11],['{行|い}って いらっしゃい','itte irasshai','selamat jalan (hati-hati)',11],['{行|い}って きます','itte kimasu','saya berangkat',11],['{船便|ふなびん}','funabin','pos laut (kapal)',11],['{航空便|こうくうびん}','koukuubin','pos udara',11],['お{願|ねが}いします','onegaishimasu','tolong / mohon',11],
+];
+const vKey=v=>v[3]+':'+v[1];
+
+/* ======================= VOCAB UI ======================= */
+let vBab='all',vIdx=0,vDir='jpid',vOrder=null;
+function vFiltered(){const q=$('#vSearch').value.trim().toLowerCase();let L=VOCAB.filter(v=>(vBab==='all'||vBab==='left'||v[3]==vBab)&&(vBab!=='left'||!S.learned.includes(vKey(v)))&&(!q||plain(v[0]).includes(q)||v[0].includes(q)||v[1].toLowerCase().includes(q)||v[2].toLowerCase().includes(q)));if(vOrder)L=L.slice().sort((a,b)=>vOrder.indexOf(a)-vOrder.indexOf(b));return L}
+function renderCard(){const L=vFiltered();$('#flip').classList.remove('flipped');if(!L.length){$('#fcFront').innerHTML='<div class="mid">🎉 Tidak ada kata</div><div class="mut">Semua sudah hafal atau pencarian kosong.</div>';$('#fcBack').innerHTML='';return}vIdx=(vIdx%L.length+L.length)%L.length;const v=L[vIdx],ok=S.learned.includes(vKey(v));const jpH=`<div class="big">${rb(v[0])}</div><div class="ro" style="font-size:1.1rem;color:var(--sky)">${v[1]}</div>`,idH=`<div class="mid">${v[2]}</div>`;const tag=`<span class="pill b${v[3]} tagb">Bab ${v[3]} · ${vIdx+1}/${L.length}</span>`+(ok?'<span class="learned">✅</span>':'');$('#fcFront').innerHTML=tag+(vDir==='jpid'?jpH:idH)+'<span class="hint">klik / spasi untuk membalik</span>';$('#fcBack').innerHTML=tag+(vDir==='jpid'?idH+`<div style="margin-top:10px;font-family:var(--jp);font-size:1.3rem">${rb(v[0])}</div>`:jpH+`<div style="margin-top:8px">${v[2]}</div>`);$('#fcLearn').textContent=ok?'↺ Belum hafal':'✓ Hafal';if(vDir==='jpid')speakSoft(v[0])}
+function speakSoft(t){if(renderCard._init)speak(t);renderCard._init=1}
+function renderList(){const L=vFiltered();$('#vList').innerHTML=L.map(v=>{const ok=S.learned.includes(vKey(v));return `<div class="vitem ${ok?'ok':''}"><button class="say" data-say="${esc(v[0])}">🔊</button><div class="w"><div class="j">${rb(v[0])}</div><div class="ro">${v[1]}</div><div class="ar">${v[2]}</div></div><button class="chk" data-k="${esc(vKey(v))}" title="Tandai hafal">${ok?'✓':'○'}</button></div>`}).join('')||'<p class="mut">Tidak ada kata.</p>';const all=VOCAB.filter(v=>vBab==='all'||vBab==='left'||v[3]==vBab),n=all.filter(v=>S.learned.includes(vKey(v))).length;$('#vProgTxt').textContent=`${n} / ${all.length} kata hafal (${vBab==='all'||vBab==='left'?'semua bab':'Bab '+vBab})`;$('#vProg').style.width=(all.length?n/all.length*100:0)+'%'}
+function renderVocab(){renderCard();renderList()}
+function toggleLearn(k){const i=S.learned.indexOf(k);if(i>=0){S.learned.splice(i,1)}else{S.learned.push(k);beep(1);addXP(5)}save();renderList()}
+$('#vList').addEventListener('click',e=>{const c=e.target.closest('.chk');if(c){toggleLearn(c.dataset.k);renderCard()}});
+$('#vBabChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#vBabChips .chip').forEach(x=>x.classList.toggle('on',x===c));vBab=c.dataset.b;vIdx=0;renderVocab()};
+$$('[data-dir]').forEach(c=>c.onclick=()=>{$$('[data-dir]').forEach(x=>x.classList.toggle('on',x===c));vDir=c.dataset.dir;renderCard()});
+$('#vSearch').oninput=()=>{vIdx=0;renderVocab()};
+$('#flip').onclick=()=>{$('#flip').classList.toggle('flipped');if(vDir==='idjp'&&$('#flip').classList.contains('flipped')){const v=vFiltered()[vIdx];v&&speak(v[0])}};
+$('#fcPrev').onclick=()=>{vIdx--;renderCard()};$('#fcNext').onclick=()=>{vIdx++;renderCard()};
+$('#fcSay').onclick=()=>{const v=vFiltered()[vIdx];v&&speak(v[0])};
+$('#fcShuf').onclick=()=>{vOrder=shuffle(VOCAB.slice());vIdx=0;renderCard();toast('🔀 Kartu diacak')};
+$('#fcLearn').onclick=()=>{const L=vFiltered(),v=L[vIdx];if(!v)return;const was=S.learned.includes(vKey(v));toggleLearn(vKey(v));if(!was&&vBab!=='left')vIdx++;renderCard()};
+$('#tgFuri').onchange=e=>document.body.classList.toggle('no-furi',!e.target.checked);
+$('#tgRo').onchange=e=>document.body.classList.toggle('no-romaji',!e.target.checked);
+document.addEventListener('keydown',e=>{if(!$('#vocab').classList.contains('active')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();$('#flip').click()}else if(e.key==='ArrowRight')$('#fcNext').click();else if(e.key==='ArrowLeft')$('#fcPrev').click();else if(e.key==='Enter')$('#fcLearn').click()});
+
+/* ======================= LAB: POLA ======================= */
+const POLA={
+10:[
+ {t:'① N が あります / います',f:'N が <em>あります</em>　/　N が <em>います</em>',d:'Menyatakan keberadaan. <b>あります</b> untuk benda mati & tumbuhan, <b>います</b> untuk manusia & hewan (yang bergerak sendiri).',ex:[['コンピューターが あります。','Konpyuutaa ga arimasu.','Ada komputer.'],['{男|おとこ}の{人|ひと}が います。','Otoko no hito ga imasu.','Ada laki-laki.'],['{木|き}の {下|した}に {猫|ねこ}が います。','Ki no shita ni neko ga imasu.','Ada kucing di bawah pohon.']],n:'🌳 Pohon (き) memakai あります walaupun makhluk hidup, karena tidak bergerak sendiri.'},
+ {t:'② Tempat に N が あります/います',f:'<em>Tempat</em> に N が あります / います',d:'Memberi tahu <b>apa/siapa yang ada</b> di suatu tempat. Fokus informasi baru ada pada N. Pertanyaan: なにが / だれが.',ex:[['{教室|きょうしつ}に {学生|がくせい}が います。','Kyoushitsu ni gakusei ga imasu.','Di kelas ada siswa.'],['はこの {中|なか}に なにが ありますか。','Hako no naka ni nani ga arimasu ka.','Di dalam kotak ada apa?'],['{公園|こうえん}に だれが いますか。','Kouen ni dare ga imasu ka.','Di taman ada siapa?']]},
+ {t:'③ N は Tempat に あります/います',f:'N <em>は</em> Tempat に あります / います',d:'Menyatakan <b>letak</b> benda/orang yang sudah diketahui (topik). Fokus informasi baru ada pada tempat. Pertanyaan: どこに.',ex:[['{東京|とうきょう}ディズニーランドは {千葉県|ちばけん}に あります。','Tōkyō Dizuniirando wa Chiba-ken ni arimasu.','Tokyo Disneyland ada di Prefektur Chiba.'],['ミラーさんは {事務所|じむしょ}に います。','Miraa-san wa jimusho ni imasu.','Pak Miller ada di kantor.'],['{猫|ねこ}は どこに いますか。','Neko wa doko ni imasu ka.','Kucingnya ada di mana?']],n:'Bentuk ③ bisa diganti dengan ～です: 「ミラーさんは じむしょです。」'},
+ {t:'④ N1 の N2 (kata posisi)',f:'N1 の <em>うえ/した/まえ/うしろ/みぎ/ひだり/なか/そと/となり/ちかく</em>',d:'Menunjukkan posisi relatif terhadap N1. Untuk "di antara" gunakan <b>N1 と N2 の あいだ</b>.',ex:[['つくえの {上|うえ}に {写真|しゃしん}が あります。','Tsukue no ue ni shashin ga arimasu.','Di atas meja ada foto.'],['{郵便局|ゆうびんきょく}は {銀行|ぎんこう}の {隣|となり}に あります。','Yuubinkyoku wa ginkou no tonari ni arimasu.','Kantor pos ada di sebelah bank.'],['{本屋|ほんや}は {花屋|はなや}と スーパーの {間|あいだ}に あります。','Hon-ya wa hana-ya to suupaa no aida ni arimasu.','Toko buku ada di antara toko bunga dan supermarket.']]},
+ {t:'⑤ N1 や N2 [など]',f:'N1 <em>や</em> N2 [など]',d:'Menyebut beberapa contoh (tidak semua). Berbeda dengan <b>と</b> yang menyebut semua anggota.',ex:[['はこの {中|なか}に {手紙|てがみ}や {写真|しゃしん}が あります。','Hako no naka ni tegami ya shashin ga arimasu.','Di dalam kotak ada surat, foto, (dan lain-lain).'],['はこの {中|なか}に {手紙|てがみ}や {写真|しゃしん}などが あります。','… tegami ya shashin nado ga arimasu.','… ada surat, foto, dan sebagainya.']]},
+ {t:'⑥ Kaiwa: ～、ありますか',f:'N、ありますか。 → ええ、あそこに ～が あります。',d:'Dipakai saat bertanya ketersediaan barang di toko. Jawaban sering menunjukkan lokasi: いちばん うえ / した (rak paling atas/bawah).',ex:[['すみません。ナンプラー、ありますか。','Sumimasen. Nanpuraa, arimasu ka.','Permisi, ada kecap ikan?'],['ナンプラーは いちばん {下|した}です。','Nanpuraa wa ichiban shita desu.','Kecap ikannya di (rak) paling bawah.']]},
+],
+11:[
+ {t:'① Kata bantu bilangan (josuushi)',f:'ひとつ・ふたつ… / 〜<em>にん</em> / 〜<em>だい</em> / 〜<em>まい</em> / 〜<em>かい</em>',d:'<b>〜つ</b> benda umum (1–10), <b>〜にん</b> orang (khusus: ひとり, ふたり, よにん), <b>〜だい</b> mesin/kendaraan, <b>〜まい</b> benda tipis (kertas, kemeja, perangko), <b>〜かい</b> frekuensi.',ex:[['りんごが みっつ あります。','Ringo ga mittsu arimasu.','Ada 3 buah apel.'],['{学生|がくせい}が よにん います。','Gakusei ga yonin imasu.','Ada 4 orang siswa.'],['{車|くるま}が 2{台|だい} あります。','Kuruma ga ni-dai arimasu.','Ada 2 unit mobil.']],n:'Lihat tab "Tabel Bilangan" untuk semua bacaan 1–10.'},
+ {t:'② N を [bilangan] V',f:'N を <em>bilangan</em> V（tanpa partikel setelah bilangan）',d:'Kata bilangan diletakkan langsung <b>sebelum kata kerja</b>.',ex:[['りんごを よっつ {買|か}いました。','Ringo o yottsu kaimashita.','Saya membeli 4 buah apel.'],['{切手|きって}を 5{枚|まい}と はがきを 2{枚|まい} ください。','Kitte o go-mai to hagaki o ni-mai kudasai.','Tolong 5 perangko dan 2 kartu pos.'],['{兄弟|きょうだい}が ふたり います。','Kyoudai ga futari imasu.','Saya punya 2 saudara kandung.']],n:'います juga berarti "punya" untuk orang/hewan: 「こどもが ひとり います」.'},
+ {t:'③ Periode に ～かい V',f:'<em>1しゅうかん</em> に <em>2かい</em> V',d:'Menyatakan frekuensi dalam suatu periode.',ex:[['1か{月|げつ}に 2{回|かい} {映画|えいが}を {見|み}ます。','Ikkagetsu ni nikai eiga o mimasu.','Sebulan 2 kali saya menonton film.'],['1{週間|しゅうかん}に 3{回|かい} テニスを します。','Isshuukan ni sankai tenisu o shimasu.','Seminggu 3 kali bermain tenis.']]},
+ {t:'④ Lama waktu + かかります / ぐらい',f:'どのくらい かかりますか。 → <em>～ぐらい</em> かかります。',d:'Menanyakan & menjawab lama waktu (〜じかん, 〜しゅうかん, 〜かげつ, 〜ねん). <b>ぐらい</b> = kira-kira.',ex:[['{家|うち}から {駅|えき}まで どのくらい かかりますか。','Uchi kara eki made dono kurai kakarimasu ka.','Dari rumah ke stasiun berapa lama?'],['{自転車|じてんしゃ}で 15{分|ふん}ぐらい かかります。','Jitensha de juugofun gurai kakarimasu.','Kira-kira 15 menit naik sepeda.'],['{日本|にほん}に 1{年|ねん} います。','Nihon ni ichinen imasu.','Saya (akan) berada di Jepang selama 1 tahun.']]},
+ {t:'⑤ ～だけ',f:'bilangan/N + <em>だけ</em>',d:'Berarti "hanya". Menekankan jumlah sedikit/terbatas.',ex:[['{休|やす}みは {日曜日|にちようび}だけです。','Yasumi wa nichiyoubi dake desu.','Libur hanya hari Minggu.'],['パワー{電気|でんき}に {外国人|がいこくじん}が ひとりだけ います。','Pawaa Denki ni gaikokujin ga hitori dake imasu.','Di Power Denki hanya ada 1 orang asing.']]},
+ {t:'⑥ Kaiwa di kantor pos',f:'これ、～まで おねがいします。',d:'Kirim paket: pilih <b>ふなびん</b> (laut, murah, lama) atau <b>こうくうびん</b> (udara, mahal, cepat).',ex:[['これ、オーストラリアまで お{願|ねが}いします。','Kore, Oosutoraria made onegaishimasu.','Tolong kirim ini ke Australia.'],['{航空便|こうくうびん}で {7日|なのか}、{船便|ふなびん}で 2か{月|げつ}ぐらいです。','Koukuubin de nanoka, funabin de nikagetsu gurai desu.','Pos udara 7 hari, pos laut sekitar 2 bulan.']]},
+]};
+const CTR={
+ tsu:{n:'〜つ (benda umum)',q:'いくつ',r:['ひとつ','ふたつ','みっつ','よっつ','いつつ','むっつ','ななつ','やっつ','ここのつ','とお']},
+ nin:{n:'〜にん (orang)',q:'なんにん',r:['ひとり','ふたり','さんにん','よにん','ごにん','ろくにん','しちにん','はちにん','きゅうにん','じゅうにん']},
+ mai:{n:'〜まい (tipis)',q:'なんまい',r:['いちまい','にまい','さんまい','よんまい','ごまい','ろくまい','ななまい','はちまい','きゅうまい','じゅうまい']},
+ dai:{n:'〜だい (mesin)',q:'なんだい',r:['いちだい','にだい','さんだい','よんだい','ごだい','ろくだい','ななだい','はちだい','きゅうだい','じゅうだい']},
+ kai:{n:'〜かい (kali)',q:'なんかい',r:['いっかい','にかい','さんかい','よんかい','ごかい','ろっかい','ななかい','はっかい','きゅうかい','じゅっかい']},
+};
+function renderPola(p){const box=$('#polaBox');if(p==='ctr'){box.style.gridTemplateColumns='1fr';box.innerHTML=`<div class="card"><h3>🔢 Tabel Kata Bantu Bilangan (klik untuk mendengar)</h3><div style="overflow:auto"><table class="t ctbl"><tr><th>#</th>${Object.values(CTR).map(c=>`<th>${c.n}</th>`).join('')}</tr>${Array.from({length:10},(_,i)=>`<tr><th>${i+1}</th>${Object.values(CTR).map(c=>`<td data-say="${c.r[i]}">${c.r[i]}</td>`).join('')}</tr>`).join('')}<tr><th>?</th>${Object.values(CTR).map(c=>`<td data-say="${c.q}"><b>${c.q}</b></td>`).join('')}</tr></table></div><div class="note">⚠️ Perhatikan bacaan khusus (berwarna di audio): <b class="jp">ひとり・ふたり・よにん</b>, <b class="jp">いっかい・ろっかい・はっかい・じゅっかい</b>, dan <b class="jp">とお</b> (10 buah).</div></div>`;return}
+ box.style.gridTemplateColumns='';box.innerHTML=POLA[p].map(g=>`<div class="card gram ${p==11?'b11':''}"><h3>${g.t}</h3><div class="formula">${g.f}</div><p style="font-size:.9rem;margin-bottom:6px">${g.d}</p>${g.ex.map(x=>`<div class="ex"><button class="say" data-say="${esc(x[0])}">🔊</button><div><div class="j">${rb(x[0])}</div><div class="ro">${x[1]}</div><div class="ar">${x[2]}</div></div></div>`).join('')}${g.n?`<div class="note">${g.n}</div>`:''}</div>`).join('')}
+$('#polaChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#polaChips .chip').forEach(x=>x.classList.toggle('on',x===c));renderPola(c.dataset.p)};
+function subTabs(wrap){$(wrap).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(wrap+' button').forEach(x=>x.classList.toggle('on',x===b));const par=$(wrap).parentElement;par.querySelectorAll(':scope > .sub').forEach(s=>s.classList.toggle('on',s.id===b.dataset.sub));if(b.dataset.sub==='krole')renderRoleChips()}}
+subTabs('#labTabs');subTabs('#kTabs');
+
+/* ======================= LAB: ROOM ======================= */
+const REFS=[{k:'はこ',e:'📦',in:1},{k:'ベッド',e:'🛏️'},{k:'き',e:'🌳'},{k:'くるま',e:'🚗',in:1},{k:'いす',e:'🪑'},{k:'テレビ',e:'📺'},{k:'れいぞうこ',e:'🧊',in:1}];
+const ITEMS=[{k:'ねこ',e:'🐈',a:1},{k:'いぬ',e:'🐕',a:1},{k:'おとこのこ',e:'👦',a:1},{k:'おんなのこ',e:'👧',a:1},{k:'パンダ',e:'🐼',a:1},{k:'おんなのひと',e:'👩',a:1},{k:'ほん',e:'📕',a:0},{k:'でんち',e:'🔋',a:0},{k:'かぎ',e:'🔑',a:0},{k:'りんご',e:'🍎',a:0},{k:'かさ',e:'☂️',a:0},{k:'とけい',e:'⏰',a:0}];
+const POS={'うえ':[0,1],'した':[2,1],'ひだり':[1,0],'みぎ':[1,2],'なか':null};
+const POSRO={'うえ':'ue · atas','した':'shita · bawah','ひだり':'hidari · kiri','みぎ':'migi · kanan','なか':'naka · dalam'};
+let P={},rOk=0,rStreak=0;
+const verbOf=it=>it.a?'います':'あります';
+function newRoom(){const ref=pick(REFS);const posKeys=Object.keys(POS).filter(p=>p!=='なか'||ref.in);const pos=pick(posKeys);const its=shuffle(ITEMS.slice());const target=its[0];const free=shuffle(['うえ','した','ひだり','みぎ'].filter(p=>p!==pos));const placed={[pos]:target};placed[free[0]]=its[1];placed[free[1]]=its[2];P={ref,pos,target,placed,extra:its[3],type:Math.random()<.55?'A':'B',sp:null,sv:null,sel:null,done:false};renderRoom();$('#roomFb').className='feedback'}
+function renderRoom(){let h='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){if(r===1&&c===1){h+=`<div class="cell center pop">${P.ref.e}<small>${P.ref.k}</small>${P.placed['なか']?`<span class="inside">${P.placed['なか'].e}</span>`:''}</div>`;continue}const k=Object.keys(P.placed).find(p=>POS[p]&&POS[p][0]===r&&POS[p][1]===c);h+=`<div class="cell">${k?`<span class="pop">${P.placed[k].e}</span>${P.type==='A'?`<small>${P.placed[k].k}</small>`:''}`:''}</div>`}
+ $('#room').innerHTML=h;const t=P.target,v=verbOf(t);
+ if(P.type==='A'){$('#roomQ').innerHTML=`<p class="mut" style="font-size:.85rem">🧪 Eksperimen A: Lengkapi kalimat posisi <b>${t.e} ${t.k}</b>.</p><div class="qbox"><button class="say" data-say="${t.k}は どこですか。">🔊</button>${t.k}は どこですか。</div><div class="qbox" style="font-size:1.15rem;flex-wrap:wrap">${t.k}は ${P.ref.k}の <span class="blank" id="bPos">${P.sp||'？'}</span>に <span class="blank" id="bVerb">${P.sv||'？'}</span>。</div><p class="mut" style="font-size:.8rem">Pilih posisi:</p><div class="optgrid" id="rPos">${Object.keys(POS).filter(p=>p!=='なか'||P.ref.in).map(p=>`<button class="opt ${P.sp===p?'sel':''}" data-p="${p}">${p}<span class="ro">${POSRO[p]}</span></button>`).join('')}</div><p class="mut" style="font-size:.8rem">Pilih kata kerja:</p><div class="optgrid" id="rVerb">${['あります','います'].map(x=>`<button class="opt ${P.sv===x?'sel':''}" data-v="${x}">${x}</button>`).join('')}</div>`}
+ else{const opts=shuffle([t,P.placed[Object.keys(P.placed).find(k=>P.placed[k]!==t)],...Object.values(P.placed).filter(x=>x!==t),P.extra].filter((x,i,a)=>a.indexOf(x)===i)).slice(0,4);if(!opts.includes(t)){opts[0]=t;shuffle(opts)}P.opts=opts;const q=`${P.ref.k}の ${P.pos}に なにが ${v}か。`;$('#roomQ').innerHTML=`<p class="mut" style="font-size:.85rem">🧪 Eksperimen B: Lihat ruangan, lalu jawab.</p><div class="qbox"><button class="say" data-say="${q}">🔊</button>${q}</div><div class="optgrid" id="rItem">${opts.map((o,i)=>`<button class="opt ${P.sel===i?'sel':''}" data-i="${i}">${o.k}<span class="ro">${o.e}</span></button>`).join('')}</div>`}}
+$('#roomQ').addEventListener('click',e=>{if(P.done)return;const b=e.target.closest('.opt');if(!b)return;if(b.dataset.p){P.sp=b.dataset.p;speak(P.sp)}if(b.dataset.v){P.sv=b.dataset.v;speak(P.sv)}if(b.dataset.i!==undefined)P.sel=+b.dataset.i;renderRoom()});
+$('#roomCheck').onclick=()=>{if(P.done){newRoom();return}const t=P.target,v=verbOf(t);let ok,ans;if(P.type==='A'){if(!P.sp||!P.sv){toast('Pilih posisi dan kata kerja dulu!');return}ok=P.sp===P.pos&&P.sv===v;ans=`${t.k}は ${P.ref.k}の ${P.pos}に ${v}。`}else{if(P.sel===null){toast('Pilih jawabanmu!');return}ok=P.opts[P.sel]===t;ans=`${P.ref.k}の ${P.pos}に ${t.k}が ${v}。`}
+ P.done=true;const fb=$('#roomFb');fb.className='feedback show '+(ok?'ok':'no');let why='';if(!ok&&P.type==='A'){if(P.sp!==P.pos)why+=`Posisinya <b>${P.pos}</b> (${POSRO[P.pos]}). `;if(P.sv!==v)why+=`${t.k} adalah ${t.a?'makhluk hidup → います':'benda mati → あります'}.`}
+ fb.innerHTML=(ok?'🎉 せいかい！ Benar! ':'😅 ざんねん… ')+why+`<div class="jp" style="font-size:1.2rem;margin-top:6px">✅ ${ans} <button class="say" data-say="${ans}">🔊</button></div>`;speak(ans);beep(ok);
+ if(ok){rOk++;rStreak++;S.labOk++;save();addXP(rStreak>=3?15:10);if(rStreak===5){toast('🔥 5 beruntun! Bonus!');confetti()}}else rStreak=0;$('#rOk').textContent=rOk;$('#rStreak').textContent=rStreak;$('#roomCheck').textContent='Soal Berikutnya ➡'};
+$('#roomNext').onclick=()=>{$('#roomCheck').textContent='Cek Jawaban';newRoom()};
+const _rn=newRoom;newRoom=function(){$('#roomCheck').textContent='Cek Jawaban';_rn()};
+
+/* ======================= LAB: COUNTER ======================= */
+const CITEMS=[{k:'りんご',e:'🍎',c:'tsu'},{k:'みかん',e:'🍊',c:'tsu'},{k:'サンドイッチ',e:'🥪',c:'tsu'},{k:'アイスクリーム',e:'🍦',c:'tsu'},{k:'たまご',e:'🥚',c:'tsu'},{k:'シャツ',e:'👕',c:'mai'},{k:'ふうとう',e:'✉️',c:'mai'},{k:'きって',e:'🏷️',c:'mai'},{k:'はがき',e:'🎴',c:'mai'},{k:'くるま',e:'🚗',c:'dai'},{k:'じてんしゃ',e:'🚲',c:'dai'},{k:'コンピューター',e:'💻',c:'dai'},{k:'テレビ',e:'📺',c:'dai'},{k:'おとこのこ',e:'👦',c:'nin'},{k:'おんなのひと',e:'👩',c:'nin'},{k:'がくせい',e:'🧑‍🎓',c:'nin'}];
+let C={},cOk=0,cStreak=0;
+function newCtr(){const it=pick(CITEMS),n=rand(1,10),cor=CTR[it.c].r[n-1];const set=new Set([cor]);const others=shuffle(['tsu','nin','mai','dai'].filter(x=>x!==it.c));set.add(CTR[others[0]].r[n-1]);set.add(CTR[others[1]].r[n-1]);let m;do{m=rand(1,10)}while(m===n);set.add(CTR[it.c].r[m-1]);C={it,n,cor,opts:shuffle([...set]),done:false};const v=it.c==='nin'?'います':'あります';C.v=v;$('#ctrItems').innerHTML=`<span class="pop" style="display:inline-block">${(it.e+' ').repeat(n)}</span>`;$('#ctrName').innerHTML=`<span class="jp" style="font-size:1.1rem">${it.k}</span> · hitung jumlahnya!`;const q=`${it.k}は ${CTR[it.c].q} ${v}か。`;$('#ctrQ').innerHTML=`<button class="say" data-say="${q}">🔊</button>${q}`;$('#ctrOpts').innerHTML=C.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('');$('#ctrFb').className='feedback'}
+$('#ctrOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||C.done)return;C.done=true;const ok=b.dataset.o===C.cor;b.classList.add(ok?'right':'wrong');if(!ok)$$('#ctrOpts .opt').find(x=>x.dataset.o===C.cor).classList.add('right');const ans=`${C.it.k}が ${C.cor} ${C.v}。`;const fb=$('#ctrFb');fb.className='feedback show '+(ok?'ok':'no');fb.innerHTML=(ok?'🎉 すごい！ Benar! ':`😅 Kata bantu untuk <b>${C.it.k}</b> adalah <b>${CTR[C.it.c].n}</b>. `)+`<div class="jp" style="font-size:1.2rem;margin-top:6px">✅ ${ans}</div>`;speak(ans);beep(ok);if(ok){cOk++;cStreak++;S.labOk++;save();addXP(cStreak>=3?15:10)}else cStreak=0;$('#cOk').textContent=cOk;$('#cStreak').textContent=cStreak;setTimeout(()=>{if(C.done)newCtr()},ok?2200:3800)};
+$('#ctrNext').onclick=newCtr;
+
+/* ======================= LAB: SENTENCE ======================= */
+const SENT=[
+ {t:['つくえの','うえに','ほんが','あります。'],id:'Ada buku di atas meja.',b:10,h:'Tempat に N が あります'},
+ {t:['こうえんに','おとこのこが','います。'],id:'Ada anak laki-laki di taman.',b:10,h:'Makhluk hidup → います'},
+ {t:['ぎんこうは','コンビニの','となりに','あります。'],id:'Bank ada di sebelah minimarket.',b:10,h:'N は Tempat に あります'},
+ {t:['はこの','なかに','なにが','ありますか。'],id:'Di dalam kotak ada apa?',b:10,h:'Kata tanya なに + が'},
+ {t:['ほんやと','はなやの','あいだに','きっさてんが','あります。'],id:'Ada kedai kopi di antara toko buku dan toko bunga.',b:10,h:'N1 と N2 の あいだ'},
+ {t:['れいぞうこに','たまごや','ジュースが','あります。'],id:'Di kulkas ada telur, jus, dan lain-lain.',b:10,h:'N1 や N2'},
+ {t:['りんごを','よっつ','かいました。'],id:'Saya membeli 4 buah apel.',b:11,h:'Bilangan langsung sebelum verba'},
+ {t:['わたしは','きょうだいが','ふたり','います。'],id:'Saya punya 2 saudara kandung.',b:11,h:'〜が [bilangan] います'},
+ {t:['1しゅうかんに','2かい','テニスを','します。'],id:'Saya bermain tenis 2 kali seminggu.',b:11,h:'Periode に 〜かい'},
+ {t:['うちから','がっこうまで','30ぷん','かかります。'],id:'Dari rumah ke sekolah memakan waktu 30 menit.',b:11,h:'〜から 〜まで … かかります'},
+ {t:['きってを','5まい','ください。'],id:'Tolong (berikan) 5 lembar perangko.',b:11,h:'N を [bilangan] ください'},
+ {t:['やすみは','にちようびだけです。'],id:'Liburnya hanya hari Minggu.',b:11,h:'〜だけ = hanya'},
+];
+let sOrder=shuffle(SENT.slice()),sI=0,sAns=[],sPool=[],sOk=0,sDone=false;
+function loadSent(){const s=sOrder[sI];sAns=[];do{sPool=shuffle(s.t.map((w,i)=>({w,i})))}while(sPool.map(x=>x.i).join()===s.t.map((_,i)=>i).join()&&s.t.length>1);sDone=false;$('#sNo').textContent=sI+1;$('#sTot').textContent=SENT.length;$('#sId').textContent=s.id;$('#sTag').textContent='Bab '+s.b;$('#sTag').className='pill b'+s.b;$('#sFb').className='feedback';drawSent()}
+function drawSent(){$('#sAns').innerHTML=sAns.map((x,k)=>`<button class="tile" data-a="${k}">${x.w}</button>`).join('')||'<span class="mut" style="padding:8px">Kotak jawaban…</span>';$('#sPool').innerHTML=sPool.map((x,k)=>`<button class="tile" data-p="${k}">${x.w}</button>`).join('')}
+$('#sPool').onclick=e=>{const b=e.target.closest('.tile');if(!b||sDone)return;const x=sPool.splice(+b.dataset.p,1)[0];sAns.push(x);speak(x.w,{rate:1});drawSent()};
+$('#sAns').onclick=e=>{const b=e.target.closest('.tile');if(!b||sDone)return;sPool.push(sAns.splice(+b.dataset.a,1)[0]);drawSent()};
+$('#sReset').onclick=()=>{sPool=sPool.concat(sAns);sAns=[];sDone=false;$('#sFb').className='feedback';drawSent()};
+$('#sHint').onclick=()=>toast('💡 Pola: '+sOrder[sI].h+' · Awali dengan: '+sOrder[sI].t[0]);
+$('#sCheck').onclick=()=>{const s=sOrder[sI];if(sPool.length){toast('Gunakan semua potongan kata!');return}const ok=sAns.map(x=>x.w).join('')===s.t.join('');const fb=$('#sFb');fb.className='feedback show '+(ok?'ok':'no');fb.innerHTML=(ok?'🎉 かんぺき！ Sempurna! ':'😅 Belum tepat. Jawaban: ')+`<span class="jp" style="font-size:1.15rem">${s.t.join(' ')}</span>`;speak(s.t.join(''));beep(ok);if(ok&&!sDone){sOk++;S.labOk++;S.stats.sent=(S.stats.sent||0)+1;save();addXP(10)}$('#sOk').textContent=sOk;sDone=true};
+$('#sNext').onclick=()=>{sI++;if(sI>=sOrder.length){sI=0;sOrder=shuffle(SENT.slice());toast(`🏁 Ronde selesai! ${sOk} benar. Ronde baru dimulai.`);if(sOk>=10)confetti();sOk=0;$('#sOk').textContent=0}loadSent()};
+
+/* ======================= KAIWA ======================= */
+const DIALOGS=[
+ {t:'Bab 10 · ナンプラー、ありますか',d:'Mr. Miller mencari toko lalu menanyakan kecap ikan di supermarket.',sp:{M:['ミラー','🧔'],W:['おんなの ひと','👩'],T:['てんいん','🧑‍💼']},
+  l:[['M','すみません。ユニューヤストアは どこですか。','Sumimasen. Yunyuuya Sutoa wa doko desu ka.','Permisi, Toko Yunyuuya di mana?'],['W','ユニューヤストアですか。あの {白|しろ}い ビルの {中|なか}です。','Yunyuuya Sutoa desu ka. Ano shiroi biru no naka desu.','Toko Yunyuuya? Di dalam gedung putih itu.'],['M','そうですか。どうも すみません。','Sou desu ka. Doumo sumimasen.','Oh begitu. Terima kasih banyak.'],['W','いいえ。','Iie.','Sama-sama.'],['M','すみません。ナンプラー、ありますか。','Sumimasen. Nanpuraa, arimasu ka.','Permisi, ada kecap ikan?'],['T','ええ。あそこに タイ{料理|りょうり}の コーナーが あります。','Ee. Asoko ni Tai-ryouri no koonaa ga arimasu.','Ya. Di sana ada bagian masakan Thailand.'],['T','ナンプラーは いちばん {下|した}です。','Nanpuraa wa ichiban shita desu.','Kecap ikannya ada di rak paling bawah.'],['M','わかりました。どうも。','Wakarimashita. Doumo.','Baik, terima kasih.']]},
+ {t:'Bab 11 · いってらっしゃい',d:'Wang bertemu pengelola apartemen saat akan pergi ke kantor pos.',sp:{K:['かんりにん','👴'],O:['ワン','🧑']},
+  l:[['K','いい お{天気|てんき}ですね。お{出|で}かけですか。','Ii otenki desu ne. Odekake desu ka.','Cuacanya bagus, ya. Mau pergi?'],['O','ええ、ちょっと {郵便局|ゆうびんきょく}まで。','Ee, chotto yuubinkyoku made.','Ya, sebentar ke kantor pos.'],['K','そうですか。{行|い}って いらっしゃい。','Sou desu ka. Itte irasshai.','Oh begitu. Hati-hati di jalan.'],['O','{行|い}って きます。','Itte kimasu.','Saya berangkat.']]},
+ {t:'Bab 11 · これ、お願いします',d:'Wang mengirim paket ke Australia di kantor pos.',sp:{O:['ワン','🧑'],Y:['きょくいん','👩‍💼']},
+  l:[['O','これ、オーストラリアまで お{願|ねが}いします。','Kore, Oosutoraria made onegaishimasu.','Tolong kirim ini ke Australia.'],['Y','はい。{船便|ふなびん}ですか、{航空便|こうくうびん}ですか。','Hai. Funabin desu ka, koukuubin desu ka.','Baik. Pos laut atau pos udara?'],['O','{航空便|こうくうびん}は いくらですか。','Koukuubin wa ikura desu ka.','Pos udara berapa?'],['Y','7,600{円|えん}です。','Nanasen roppyaku en desu.','7.600 yen.'],['O','{船便|ふなびん}は？','Funabin wa?','Kalau pos laut?'],['Y','3,450{円|えん}です。','Sanzen yonhyaku gojuu en desu.','3.450 yen.'],['O','どのくらい かかりますか。','Dono kurai kakarimasu ka.','Berapa lama sampainya?'],['Y','{航空便|こうくうびん}で {7日|なのか}、{船便|ふなびん}で 2か{月|げつ}ぐらいです。','Koukuubin de nanoka, funabin de nikagetsu gurai desu.','Pos udara 7 hari, pos laut kira-kira 2 bulan.'],['O','じゃ、{船便|ふなびん}で お{願|ねが}いします。','Ja, funabin de onegaishimasu.','Kalau begitu, pakai pos laut saja.']]},
+ {t:'Aplikasi · きょうしつで (Di kelas)',d:'Rina & Kenta (siswa SMA) mencari payung lalu bercerita tentang keluarga dan kegiatan.',sp:{R:['リナ','👧'],K:['ケンタ','👦']},
+  l:[['K','リナさん、ぼくの かさが ありません。','Rina-san, boku no kasa ga arimasen.','Rina, payungku tidak ada.'],['R','ドアの {近|ちか}くに かさが ありますよ。','Doa no chikaku ni kasa ga arimasu yo.','Ada payung di dekat pintu, lho.'],['K','あ、あれです。ありがとう。','A, are desu. Arigatou.','Ah, itu dia. Terima kasih.'],['K','リナさんは {兄弟|きょうだい}が いますか。','Rina-san wa kyoudai ga imasu ka.','Rina punya saudara kandung?'],['R','はい、{兄|あに}が ひとりと {妹|いもうと}が ふたり います。','Hai, ani ga hitori to imouto ga futari imasu.','Ya, kakak laki-laki 1 dan adik perempuan 2.'],['K','そうですか。いいですね。ぼくは {兄弟|きょうだい}が いません。','Sou desu ka. Ii desu ne. Boku wa kyoudai ga imasen.','Oh ya? Asyik ya. Aku tidak punya saudara.'],['R','ケンタさんは 1{週間|しゅうかん}に {何回|なんかい} サッカーを しますか。','Kenta-san wa isshuukan ni nankai sakkaa o shimasu ka.','Kenta main sepak bola berapa kali seminggu?'],['K','3{回|かい}です。1{回|かい} 2{時間|じかん}ぐらい します。','Sankai desu. Ikkai nijikan gurai shimasu.','3 kali. Sekali main sekitar 2 jam.']]},
+];
+let kIdx=0,playTok=0;
+const curD=()=>DIALOGS[kIdx];
+function spIdx(d,s){return Object.keys(d.sp).indexOf(s)}
+const PITCH=[1.15,.85,1.3];
+function lineHTML(d,L,i){const si=spIdx(d,L[0]);return `<div class="line ${si%2?'r':''}" data-i="${i}"><div class="av">${d.sp[L[0]][1]}</div><div class="bubble"><button class="say" data-say="${esc(L[1])}">🔊</button><div class="nm">${d.sp[L[0]][0]}</div><div class="j">${rb(L[1])}</div><div class="ro">${L[2]}</div><div class="ar">${L[3]}</div></div></div>`}
+function renderDlg(){const d=curD();$('#dlgChips').innerHTML=DIALOGS.map((x,i)=>`<button class="chip ${i===kIdx?'on':''}" data-k="${i}">${x.t}</button>`).join('');$('#dTitle').innerHTML=d.t;$('#dDesc').textContent=d.d;$('#kLines').innerHTML=d.l.map((L,i)=>lineHTML(d,L,i)).join('');renderRoleChips()}
+$('#dlgChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;kIdx=+c.dataset.k;playTok++;try{speechSynthesis.cancel()}catch(x){}renderDlg()};
+$('#kLines').addEventListener('click',e=>{const say=e.target.closest('.say');if(say){const ln=say.closest('.line');const L=curD().l[+ln.dataset.i];e.stopPropagation();speak(L[1],{pitch:PITCH[spIdx(curD(),L[0])]})}},true);
+$('#kPlay').onclick=()=>{const tok=++playTok,d=curD(),els=$$('#kLines .line');let i=0;const next=()=>{els.forEach(l=>l.classList.remove('now'));if(tok!==playTok||i>=els.length){if(i>=els.length&&tok===playTok&&!S.stats['listen'+kIdx]){S.stats['listen'+kIdx]=1;addXP(10)}return}els[i].classList.add('now');els[i].scrollIntoView({block:'nearest',behavior:'smooth'});const L=d.l[i++];sayThen(L[1],PITCH[spIdx(d,L[0])],next)};next()};
+$('#kStop').onclick=()=>{playTok++;try{speechSynthesis.cancel()}catch(e){}$$('#kLines .line').forEach(l=>l.classList.remove('now'))};
+$('#kRo').onchange=e=>{document.body.classList.toggle('no-romaji',!e.target.checked);$('#tgRo').checked=e.target.checked};
+$('#kAr').onchange=e=>document.body.classList.toggle('no-arti',!e.target.checked);
+$('#kFu').onchange=e=>{document.body.classList.toggle('no-furi',!e.target.checked);$('#tgFuri').checked=e.target.checked};
+$('#rate').oninput=e=>{RATE=+e.target.value;$('#rateTxt').textContent=RATE.toFixed(2)+'×'};
+/* recorder */
+let rec=null,recUrl=null;
+$('#recBtn').onclick=async()=>{const btn=$('#recBtn');if(rec&&rec.state==='recording'){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(ch));$('#recPlay').disabled=false;btn.textContent='🎙️ Rekam';btn.classList.remove('rec');toast('✅ Rekaman siap! Putar & bandingkan.');if(!S.stats.rec){S.stats.rec=1;addXP(10)}};rec.start();btn.textContent='⏹ Stop';btn.classList.add('rec')}catch(e){toast('🎙️ Mikrofon tidak tersedia atau izin ditolak.')}};
+$('#recPlay').onclick=()=>{if(recUrl)new Audio(recUrl).play()};
+/* role-play */
+let RP=null;
+function renderRoleChips(){const d=curD();$('#roleChips').innerHTML=Object.entries(d.sp).map(([k,v])=>`<button class="chip" data-r="${k}">${v[1]} Jadi ${v[0]}</button>`).join('');$('#rpLines').innerHTML='<p class="mut">Pilih peran untuk memulai…</p>';$('#rpOpts').innerHTML='';$('#rpFb').className='feedback';RP=null}
+$('#roleChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$$('#roleChips .chip').forEach(x=>x.classList.toggle('on',x===c));playTok++;RP={d:curD(),me:c.dataset.r,i:0,ok:0,miss:0,tok:playTok};$('#rpLines').innerHTML='';$('#rpFb').className='feedback';stepRole()};
+function stepRole(){if(!RP||RP.tok!==playTok)return;const {d,me}=RP;$('#rpOpts').innerHTML='';if(RP.i>=d.l.length){const sc=Math.max(0,100-RP.miss*15);$('#rpFb').className='feedback show ok';$('#rpFb').innerHTML=`🎊 おつかれさまでした！ Role-play selesai. Kesalahan: ${RP.miss}. Skor: <b>${sc}</b>. Sekarang coba ucapkan semua kalimatmu tanpa melihat!`;S.stats.role=1;save();addXP(20+(RP.miss===0?10:0));confetti();return}
+ const L=d.l[RP.i];if(L[0]!==me){$('#rpLines').insertAdjacentHTML('beforeend',lineHTML(d,L,RP.i));$('#rpLines').lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'});RP.i++;const tok=RP.tok;sayThen(L[1],PITCH[spIdx(d,L[0])],()=>{if(RP&&RP.tok===tok)stepRole()});return}
+ const pool=DIALOGS.flatMap(x=>x.l).filter(x=>x[1]!==L[1]);const opts=shuffle([L,...shuffle(pool).slice(0,2)]);$('#rpOpts').innerHTML=`<p class="mut" style="font-size:.85rem">🎤 Giliranmu (${d.sp[me][0]}) — pilih lalu ucapkan:</p>`+opts.map(o=>`<button class="opt" data-ok="${o===L?1:0}">${rb(o[1])}<span class="ro">${o[2]}</span></button>`).join('')}
+$('#rpOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||!RP)return;if(b.dataset.ok==='1'){beep(1);const L=RP.d.l[RP.i];$('#rpLines').insertAdjacentHTML('beforeend',lineHTML(RP.d,L,RP.i));$('#rpLines').lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'});$('#rpOpts').innerHTML='';RP.i++;RP.ok++;const tok=RP.tok;sayThen(L[1],PITCH[spIdx(RP.d,L[0])],()=>{if(RP&&RP.tok===tok)stepRole()})}else{beep(0);RP.miss++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500)}};
+/* kaiwa kreatif */
+const SITU=[
+ {e:'🏪',t:'Di Konbini',a:'A: Pembeli yang mencari baterai.',b:'B: Pegawai toko.',k:['でんち、ありますか','いちばん うえ／した','〜の となり','わかりました']},
+ {e:'🏢',t:'Mencari ATM di Gedung',a:'A: Turis yang butuh ATM.',b:'B: Warga lokal yang ramah.',k:['ATMは どこですか','〜の なか','〜と 〜の あいだ','どうも すみません']},
+ {e:'📮',t:'Kantor Pos',a:'A: Siswa yang mengirim oleh-oleh ke Indonesia.',b:'B: Petugas pos.',k:['〜まで おねがいします','ふなびん／こうくうびん','いくらですか','どのくらい かかりますか']},
+ {e:'👨‍👩‍👧‍👦',t:'Kenalan Keluarga',a:'A: Siswa pertukaran dari Jepang.',b:'B: Kamu (siswa Indonesia).',k:['かぞくは なんにんですか','きょうだいが 〜 います','あに／あね／いもうと','おにいさん／おねえさん']},
+ {e:'🍎',t:'Belanja Buah di Pasar',a:'A: Pembeli.',b:'B: Penjual buah.',k:['りんごを みっつ ください','みかんは いくつ','ぜんぶで いくら','〜だけ']},
+ {e:'🐈',t:'Kucing Hilang!',a:'A: Pemilik kucing yang panik.',b:'B: Tetangga.',k:['ねこは どこに いますか','ベッドの した','きの うえ','こうえんに いますよ']},
+ {e:'🗓️',t:'Jadwal Mingguan',a:'A: Teman yang ingin tahu kegiatanmu.',b:'B: Kamu.',k:['1しゅうかんに なんかい','〜かい','〜じかんぐらい','どのくらい かかりますか']},
+ {e:'🏫',t:'Tur Sekolah',a:'A: Siswa tamu dari Jepang.',b:'B: Kamu sebagai pemandu.',k:['としょかんは どこですか','〜の まえ／うしろ','がくせいが 〜にん います','パソコンが 〜だい あります']},
+];
+const FCHK=['Memakai あります/います dengan tepat','Memakai kata posisi / bilangan dengan tepat','Pelafalan jelas (vokal panjang, つ kecil)','Lancar tanpa membaca teks','Ekspresi & kontak mata percaya diri'];
+let fT=90,fInt=null;
+function drawSitu(){const s=pick(SITU);$('#situ').innerHTML=`<span class="emo">${s.e}</span><span class="pill" style="background:#ffffff33;color:#fff">Kartu Situasi</span><h3 style="margin:8px 0">${s.t}</h3><p><b>${s.a}</b><br><b>${s.b}</b></p><p style="margin-top:10px;font-size:.85rem">🔑 Wajib gunakan kata kunci:</p>${s.k.map(x=>`<span class="kw">${x}</span>`).join('')}<p style="margin-top:12px;font-size:.82rem;opacity:.9">Minimal 6 baris (3 giliran masing-masing). Bertukar peran setelah selesai!</p>`;$('#fCheck').innerHTML=FCHK.map(c=>`<label class="tog" style="color:var(--tx)"><input type="checkbox"> ${c}</label>`).join('')}
+$('#situDraw').onclick=drawSitu;
+const fShow=()=>$('#fTimer').textContent=`0${Math.floor(fT/60)}:${String(fT%60).padStart(2,'0')}`;
+$('#fStart').onclick=()=>{if(fInt){clearInterval(fInt);fInt=null;$('#fStart').textContent='▶ Lanjut';return}$('#fStart').textContent='⏸ Jeda';fInt=setInterval(()=>{fT--;fShow();if(fT<=0){clearInterval(fInt);fInt=null;beep(1);toast('⏰ Waktu habis! Beri penilaian temanmu.');$('#fStart').textContent='▶ Mulai'}},1000)};
+$('#fReset').onclick=()=>{clearInterval(fInt);fInt=null;fT=90;fShow();$('#fStart').textContent='▶ Mulai'};
+$('#fDone').onclick=()=>{const n=$$('#fCheck input:checked').length;S.stats.free=1;save();addXP(10+n*4);toast(`🎤 Mantap! ${n}/5 kriteria tercapai.`);if(n>=4)confetti()};
+
+/* ======================= GAME ======================= */
+let M={};
+$('#mStart').onclick=()=>{const bab=$('#mBab').value;const pool=shuffle(VOCAB.filter(v=>(bab==='all'||v[3]==bab)&&!/^～|^\[/.test(v[0]))).filter((v,i,a)=>a.findIndex(x=>x[2]===v[2])===i).slice(0,6);const cards=shuffle(pool.flatMap((v,i)=>[{p:i,t:'jp',v},{p:i,t:'id',v}]));clearInterval(M.int);M={cards,open:[],lock:false,moves:0,found:0,sec:0};M.int=setInterval(()=>{M.sec++;mStat()},1000);$('#mem').innerHTML=cards.map((c,i)=>`<div class="mc" data-i="${i}"><div class="in"><div class="f">🌸</div><div class="b ${c.t==='jp'?'jpf':''}">${c.t==='jp'?rb(c.v[0]):c.v[2]}</div></div></div>`).join('');mStat()};
+function mStat(){$('#mStat').textContent=`Langkah ${M.moves} · ${M.sec} dtk · ${M.found}/6`}
+$('#mem').onclick=e=>{const el=e.target.closest('.mc');if(!el||M.lock||el.classList.contains('open')||el.classList.contains('done'))return;const c=M.cards[+el.dataset.i];el.classList.add('open');if(c.t==='jp')speak(c.v[0]);M.open.push(el);if(M.open.length===2){M.moves++;M.lock=true;const [a,b]=M.open.map(x=>M.cards[+x.dataset.i]);if(a.p===b.p&&a.t!==b.t){setTimeout(()=>{M.open.forEach(x=>{x.classList.remove('open');x.classList.add('done')});M.open=[];M.lock=false;M.found++;beep(1);mStat();if(M.found===6){clearInterval(M.int);S.stats.memory=1;save();addXP(M.moves<=10?30:20);confetti();toast(`🎴 Selesai dalam ${M.moves} langkah & ${M.sec} detik!`)}},450)}else{setTimeout(()=>{M.open.forEach(x=>x.classList.remove('open'));M.open=[];M.lock=false;beep(0)},950)}mStat()}};
+let K={best:S.stats.kilat||0};$('#kBest').textContent=K.best;
+$('#kStart').onclick=()=>{clearInterval(K.int);K.score=0;K.time=30;K.on=true;$('#kYes').disabled=$('#kNo').disabled=false;$('#kStart').disabled=true;kNext();kShow();K.int=setInterval(()=>{K.time--;kShow();if(K.time<=0)kEnd()},1000)};
+function kNext(){const v=pick(VOCAB);const tr=Math.random()<.5;let m=v[2];if(!tr){let w;do{w=pick(VOCAB)}while(w[2]===v[2]);m=w[2]}K.cur={tr,v};$('#kWord').innerHTML=rb(v[0]);$('#kMean').textContent=m}
+function kShow(){$('#kTime').textContent=Math.max(0,K.time);$('#kScore').textContent=K.score}
+function kAns(b){if(!K.on)return;if(b===K.cur.tr){K.score++;beep(1)}else{beep(0);K.time-=2;const w=$('#kWord');w.style.animation='shake .4s';setTimeout(()=>w.style.animation='',400)}kShow();if(K.time<=0)kEnd();else kNext()}
+function kEnd(){clearInterval(K.int);K.on=false;$('#kYes').disabled=$('#kNo').disabled=true;$('#kStart').disabled=false;$('#kWord').textContent='おわり！';$('#kMean').textContent=`Skor: ${K.score}`;if(K.score>K.best){K.best=K.score;S.stats.kilat=K.score;save();$('#kBest').textContent=K.best;toast('🏅 Rekor baru!');confetti()}addXP(Math.max(5,K.score*2))}
+$('#kYes').onclick=()=>kAns(true);$('#kNo').onclick=()=>kAns(false);
+document.addEventListener('keydown',e=>{if(!K.on)return;if(e.key==='b'||e.key==='B')kAns(true);if(e.key==='s'||e.key==='S')kAns(false)});
+
+/* ======================= QUIZ ======================= */
+const QB=[
+ {q:'Arti kata <span class="jp">「{犬|いぬ}」</span> adalah …',o:['anjing','kucing','gajah','burung'],a:0,ex:'いぬ = anjing, ねこ = kucing, ぞう = gajah.'},
+ {q:'Arti kata <span class="jp">「となり」</span> adalah …',o:['sebelah','di antara','dekat','belakang'],a:0,ex:'となり = sebelah, あいだ = di antara, ちかく = dekat, うしろ = belakang.'},
+ {q:'<span class="jp">つくえの {上|うえ}に {猫|ねこ}が ＿＿。</span>',o:['います','あります','です','いきます'],a:0,ex:'Kucing adalah makhluk hidup → います.'},
+ {q:'<span class="jp">はこの {中|なか}に でんちが ＿＿。</span>',o:['あります','います','いますか','でした'],a:0,ex:'Baterai benda mati → あります.'},
+ {q:'Arti <span class="jp">「れいぞうこ」</span> adalah …',o:['kulkas','rak','saklar','jendela'],a:0,ex:'れいぞうこ = kulkas; たな = rak; スイッチ = saklar; まど = jendela.'},
+ {q:'<span class="jp">{銀行|ぎんこう}は {郵便局|ゆうびんきょく}の となり＿ あります。</span>',o:['に','を','で','が'],a:0,ex:'Tempat keberadaan ditandai partikel に.'},
+ {q:'<span class="jp">{公園|こうえん}に だれ＿ いますか。</span>',o:['が','は','を','の'],a:0,ex:'Kata tanya sebagai subjek (だれ/なに) selalu diikuti が, bukan は.'},
+ {q:'<span class="jp">はこの {中|なか}に {手紙|てがみ}＿ {写真|しゃしん}などが あります。</span>',o:['や','と','も','の'],a:0,ex:'や … など menyebut sebagian contoh saja.'},
+ {q:'🍎🍎🍎🍎 → <span class="jp">りんごが ＿＿ あります。</span>',o:['よっつ','よんまい','よにん','よんだい'],a:0,ex:'Benda umum (buah) → 〜つ: よっつ.'},
+ {q:'👕👕👕 → <span class="jp">シャツが ＿＿ あります。</span>',o:['さんまい','みっつ','さんだい','さんにん'],a:0,ex:'Benda tipis (kemeja, kertas) → 〜まい.'},
+ {q:'🚗🚗 → <span class="jp">{車|くるま}が ＿＿ あります。</span>',o:['にだい','ふたつ','にまい','ふたり'],a:0,ex:'Kendaraan/mesin → 〜だい.'},
+ {q:'👦👦👦👦 → <span class="jp">おとこのこが ＿＿ います。</span>',o:['よにん','よんにん','しにん','よっつ'],a:0,ex:'4 orang dibaca よにん (khusus).'},
+ {q:'<span class="jp">A: {兄弟|きょうだい}が {何人|なんにん} いますか。</span> (punya 2 saudara) <span class="jp">B: ＿＿</span>',o:['ふたり います','ふたつ あります','にだい います','にまい います'],a:0,ex:'Orang dihitung 〜にん; 2 orang = ふたり; orang → います.'},
+ {q:'<span class="jp">1{週間|しゅうかん}に ＿＿ {日本語|にほんご}を {勉強|べんきょう}しますか。</span>',o:['なんかい','なんにん','なんまい','いくつ'],a:0,ex:'Menanyakan frekuensi → なんかい (berapa kali).'},
+ {q:'<span class="jp">「どのくらい かかりますか」</span> artinya …',o:['Berapa lama waktu yang diperlukan?','Berapa harganya?','Ada berapa buah?','Di mana tempatnya?'],a:0,ex:'どのくらい かかりますか menanyakan durasi/lama waktu.'},
+ {q:'<span class="jp">「{船便|ふなびん}」</span> adalah …',o:['pos laut','pos udara','pos kilat','kotak pos'],a:0,ex:'ふなびん = pos laut (kapal), こうくうびん = pos udara.'},
+ {q:'Pengelola apartemen: <span class="jp">「お{出|で}かけですか。」</span> Jawaban yang tepat:',o:['ええ、ちょっと {郵便局|ゆうびんきょく}まで。','いいえ、ありません。','はい、ふたり います。','{行|い}って いらっしゃい。'],a:0,ex:'Respons alami: "Ya, sebentar ke kantor pos."'},
+ {q:'Saat orang lain akan berangkat pergi, kita mengucapkan …',o:['{行|い}って いらっしゃい','{行|い}って きます','ただいま','いただきます'],a:0,ex:'いってらっしゃい diucapkan kepada orang yang pergi; いってきます diucapkan oleh yang pergi.'},
+ {q:'<span class="jp">「ナンプラーは いちばん {下|した}です。」</span> artinya …',o:['Kecap ikan ada di (rak) paling bawah.','Kecap ikan paling murah.','Kecap ikan ada di sebelah kiri.','Kecap ikan sudah habis.'],a:0,ex:'いちばん した = paling bawah.'},
+ {q:'Membeli 2 buah jeruk: <span class="jp">みかんを ＿＿ {買|か}いました。</span>',o:['ふたつ','ふたり','にだい','にかい'],a:0,ex:'Buah → 〜つ; 2 buah = ふたつ.'},
+ {q:'<span class="jp">「{会社|かいしゃ}を {休|やす}みます」</span> artinya …',o:['tidak masuk/libur kerja','pulang dari kantor','pergi ke kantor','bekerja lembur'],a:0,ex:'やすみます = libur/absen.'},
+ {q:'"Sepuluh buah" dalam 〜つ dibaca …',o:['とお','じゅっつ','とおつ','じゅうこ'],a:0,ex:'10 buah = とお (tanpa つ).'},
+ {q:'"Hanya 1 orang" dalam bahasa Jepang:',o:['ひとりだけ','ひとつだけ','ひとりぐらい','いちにんだけ'],a:0,ex:'〜だけ = hanya; 1 orang = ひとり.'},
+ {q:'<span class="jp">「{駅|えき}の {近|ちか}くに コンビニが あります。」</span> artinya …',o:['Ada minimarket di dekat stasiun.','Stasiun ada di dalam minimarket.','Minimarket jauh dari stasiun.','Ada stasiun di depan minimarket.'],a:0,ex:'ちかく = dekat.'},
+ {q:'Membicarakan kakak perempuan <b>temanmu</b>, kata yang tepat adalah …',o:['お{姉|ねえ}さん','{姉|あね}','{妹|いもうと}','お{兄|にい}さん'],a:0,ex:'Keluarga orang lain memakai bentuk hormat: おねえさん. あね untuk keluarga sendiri.'},
+ {q:'<b>HOTS:</b> Kalimat manakah yang <u>SALAH</u>?',o:['{公園|こうえん}に {犬|いぬ}が あります。','{部屋|へや}に テレビが あります。','{木|き}の {下|した}に {子|こ}どもが います。','{庭|にわ}に {木|き}が あります。'],a:0,ex:'Anjing makhluk hidup → harus います. Pohon (き) tetap あります.'},
+ {q:'<b>HOTS:</b> Rina perlu kirim paket <u>cepat</u> tapi uang terbatas. Pos udara 4.500円 (1 minggu), pos laut 2.600円 (2 bulan). Ulang tahun ibunya 10 hari lagi. Pilihan logis:',o:['こうくうびんで おねがいします。','ふなびんで おねがいします。','ふなびんは いくらですか。','いって きます。'],a:0,ex:'Pos laut 2 bulan → terlambat. Pos udara 1 minggu masih sempat.'},
+ {q:'<b>HOTS:</b> 「わたしの クラスに がくせいが 30にん います。おとこのこは 12にんです。」 Berapa siswa perempuan?',o:['18にん','12にん','42にん','30にん'],a:0,ex:'30 − 12 = 18 orang (じゅうはちにん).'},
+];
+let Z={};
+$('#qzGo').onclick=()=>{const nm=$('#qzNm').value.trim(),kl=$('#qzKl').value.trim(),ab=$('#qzAb').value.trim();if(sheetURL()&&(!nm||!kl||!ab)){toast('Isi Nama, Kelas, dan No. Absen dulu ya ✍️');return}if(nm){S.full=nm;if(!S.name){S.name=nm.split(' ')[0];renderPlayer()}}S.kelas=kl;S.absen=ab;save();Z={t0:Date.now(),qs:shuffle(QB.slice()).slice(0,20).map(q=>{const o=q.o.map((t,i)=>({t,c:i===q.a}));return {...q,o:shuffle(o)}}),i:0,sc:0,log:[]};$('#qzStart').style.display='none';$('#qzRes').style.display='none';$('#qzPlay').style.display='block';qzShow()};
+function qzShow(){const q=Z.qs[Z.i];Z.t=25;Z.ans=false;$('#qzNum').textContent=`Soal ${Z.i+1}/${Z.qs.length}`;$('#qzSc').textContent=Z.sc;$('#qzQ').innerHTML=rb(q.q);$('#qzO').innerHTML=q.o.map((o,k)=>`<button class="opt" data-k="${k}" style="font-size:1rem">${'ABCD'[k]}. ${rb(o.t)}</button>`).join('');$('#qzFb').className='feedback';$('#qzNext').style.display='none';$('#qzBar').style.transition='none';$('#qzBar').style.width='100%';$('#qzT').textContent=25;clearInterval(Z.int);requestAnimationFrame(()=>{$('#qzBar').style.transition='width 1s linear'});Z.int=setInterval(()=>{Z.t--;$('#qzT').textContent=Z.t;$('#qzBar').style.width=(Z.t/25*100)+'%';if(Z.t<=0)qzPick(-1)},1000)}
+function qzPick(k){if(Z.ans)return;Z.ans=true;clearInterval(Z.int);const q=Z.qs[Z.i];const ok=k>=0&&q.o[k].c;const btns=$$('#qzO .opt');btns.forEach((b,j)=>{if(q.o[j].c)b.classList.add('right')});if(k>=0&&!ok)btns[k].classList.add('wrong');if(ok){Z.sc+=5;if(Z.t>=15)addXP(3)}beep(ok);Z.log.push({q:q.q,ok,your:k>=0?q.o[k].t:'(waktu habis)',cor:q.o.find(o=>o.c).t,ex:q.ex});$('#qzSc').textContent=Z.sc;$('#qzFb').className='feedback show '+(ok?'ok':'no');$('#qzFb').innerHTML=(ok?'⭕ せいかい！ ':(k<0?'⏰ Waktu habis! ':'❌ Kurang tepat. '))+q.ex;$('#qzNext').style.display='inline-flex';$('#qzNext').textContent=Z.i===Z.qs.length-1?'Lihat Hasil 🏁':'Lanjut ➡'}
+$('#qzO').onclick=e=>{const b=e.target.closest('.opt');if(b)qzPick(+b.dataset.k)};
+$('#qzNext').onclick=()=>{Z.i++;if(Z.i<Z.qs.length)qzShow();else qzEnd()};
+function qzEnd(){$('#qzPlay').style.display='none';const n=Z.sc,pr=n>=90?['すばらしい！','Luar biasa! Kamu siap naik ke bab berikutnya 🚀']:n>=80?['よく できました！','Sangat baik! Pertahankan 💪']:n>=75?['いいですね！','Tuntas KKM. Ulangi bagian yang salah ya 👍']:['がんばって！','Belum tuntas. Ulangi flashcard & Lab, lalu coba lagi 🌱'];S.stats.quiz=Math.max(S.stats.quiz||0,n);save();addXP(n);if(n>=80)confetti();
+ $('#qzRes').style.display='block';$('#qzRes').innerHTML=`<h3>Hasil Quiz · ${esc(S.name||'Siswa')}</h3><p class="mut">${new Date().toLocaleString('id-ID')}</p><div class="ring" style="--p:${n}"><b>${n}</b></div><h3 class="jp" style="font-size:1.6rem">${pr[0]}</h3><p>${pr[1]}</p><p class="mut">Benar ${Z.log.filter(x=>x.ok).length} dari ${Z.log.length} soal</p><div style="display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap" class="no-print"><button class="btn" id="qzAgain">🔁 Ulangi</button><button class="btn gold" onclick="window.print()">🖨️ Cetak Hasil</button></div><div style="text-align:left"><h3>📋 Pembahasan</h3>${Z.log.map((l,i)=>`<div class="rev ${l.ok?'ok':'no'}"><b>${i+1}.</b> ${rb(l.q)}<br>${l.ok?'✅':'❌'} Jawabanmu: <span class="jp">${rb(l.your)}</span>${l.ok?'':` · Kunci: <b class="jp">${rb(l.cor)}</b>`}<div class="mut" style="font-size:.8rem">${l.ex}</div></div>`).join('')}</div>`;$('#qzAgain').onclick=()=>$('#qzGo').click();
+ if(sheetURL()){S.stats.quizTry=(S.stats.quizTry||0)+1;save();const wrong=Z.log.map((l,i)=>l.ok?null:`${i+1}. ${plain(l.q).replace(/<[^>]+>/g,'')} → jawab: ${plain(l.your)} | kunci: ${plain(l.cor)}`).filter(Boolean);
+  submitData('quiz',{'ID Kiriman':uid(),'Nama':S.full||S.name,'Kelas':S.kelas,'No Absen':S.absen,'Nilai':n,'Benar':Z.log.filter(x=>x.ok).length,'Jumlah Soal':Z.log.length,'Durasi (detik)':Math.round((Date.now()-Z.t0)/1000),'Percobaan ke-':S.stats.quizTry,'Level / XP':'Lv '+level()+' / '+S.xp+' XP','Soal Salah':wrong.join('\n')||'-'},'Nilai quiz')}}
+
+/* ======================= LKPD ======================= */
+const STIM={
+s1:`<div class="stim"><span class="lab">STIMULUS 1 · DENAH</span><h4>さくら{駅|えき}の まわり (Sekitar Stasiun Sakura)</h4><p style="font-size:.9rem">Perhatikan denah berikut. Kiri/kanan dilihat dari sudut pandang pembaca.</p>
+<div class="map"><div><b>📚</b>{本屋|ほんや}</div><div><b>🏦</b>{銀行|ぎんこう}</div><div><b>🏤</b>{郵便局|ゆうびんきょく}<span class="extra">📮 ポスト(まえ)</span></div><div><b>☕</b>{喫茶店|きっさてん}</div><div><b>🌳</b>{公園|こうえん}<span class="extra">👦🐕</span></div><div><b>🏪</b>コンビニ</div><div><b>💐</b>{花屋|はなや}</div><div><b>🚉</b>{駅|えき}</div><div><b>🛒</b>スーパー</div></div>
+<p style="font-size:.85rem">Keterangan: Di dalam taman ada seorang anak laki-laki (👦) dan seekor anjing (🐕). Di depan kantor pos ada kotak pos (📮).</p></div>`,
+s2:`<div class="stim"><span class="lab">STIMULUS 2 · TEKS</span><h4>リナさんの {自己紹介|じこしょうかい} (Perkenalan Rina)</h4><div class="jtxt">はじめまして。リナです。インドネシアから {来|き}ました。{日本|にほん}に 2か{月|げつ} います。わたしの {家族|かぞく}は 5{人|にん}です。{両親|りょうしん}と {兄|あに}が ひとりと {妹|いもうと}が ひとり います。{兄|あに}は {大学生|だいがくせい}です。{妹|いもうと}は {高校生|こうこうせい}です。<br>わたしの {部屋|へや}に つくえが ひとつと ベッドが ひとつ あります。つくえの {上|うえ}に {家族|かぞく}の {写真|しゃしん}が あります。<br>1{週間|しゅうかん}に 3{回|かい} {日本語|にほんご}の {学校|がっこう}へ {行|い}きます。{学校|がっこう}まで {電車|でんしゃ}で 30{分|ぷん} かかります。どうぞ よろしく。</div></div>`,
+s3:`<div class="stim"><span class="lab">STIMULUS 3 · TABEL</span><h4>{郵便局|ゆうびんきょく}の {料金表|りょうきんひょう} (Tarif kirim paket 2 kg ke Indonesia)</h4><table class="t" style="background:#fff"><tr><th>Layanan</th><th>Biaya</th><th>Lama pengiriman</th></tr><tr><td class="jp">{航空便|こうくうびん}</td><td>4,500{円|えん}</td><td>1{週間|しゅうかん}</td></tr><tr><td class="jp">{船便|ふなびん}</td><td>2,600{円|えん}</td><td>2か{月|げつ}</td></tr><tr><td class="jp">EMS</td><td>6,000{円|えん}</td><td>3{日|か}</td></tr></table><p style="font-size:.85rem;margin-top:6px">Situasi: Rina ingin mengirim hadiah (2 kg) untuk ibunya di Indonesia. Ulang tahun ibunya <b>10 hari lagi</b>. Uang Rina hanya <b>5.000円</b>.</p></div>`};
+const LK=[
+ {s:'s1',items:[
+  {n:1,type:'pg',lv:'Pemahaman · C2',q:'Berdasarkan denah, jawaban yang tepat untuk pertanyaan <span class="jp">「{銀行|ぎんこう}は どこに ありますか。」</span> adalah …',o:['{本屋|ほんや}と {郵便局|ゆうびんきょく}の {間|あいだ}に あります。','{公園|こうえん}の {下|した}に あります。','{駅|えき}の {右|みぎ}に あります。','コンビニの {中|なか}に あります。'],a:0},
+  {n:2,type:'bs',lv:'Penerapan · C3',q:'Tentukan <b>Benar (B)</b> atau <b>Salah (S)</b> setiap pernyataan berikut sesuai denah <u>dan</u> tata bahasa!',st:[['{駅|えき}の {右|みぎ}に スーパーが あります。',1],['{公園|こうえん}の {中|なか}に {犬|いぬ}が あります。',0],['{喫茶店|きっさてん}は {花屋|はなや}の {上|うえ}に あります。',1],['コンビニの {左|ひだり}に {本屋|ほんや}が あります。',0]]},
+  {n:3,type:'pgk',lv:'Penalaran · C4',q:'<b>(PG Kompleks)</b> Pilih <u>SEMUA</u> kalimat yang benar sesuai denah dan tata bahasa!',o:['{公園|こうえん}に {男|おとこ}の{子|こ}が います。','{郵便局|ゆうびんきょく}の {前|まえ}に ポストが あります。','{駅|えき}の {左|ひだり}に {花屋|はなや}が います。','{本屋|ほんや}の {右|みぎ}に {銀行|ぎんこう}が あります。','スーパーは コンビニの {上|うえ}に あります。'],a:[0,1,3]},
+  {n:4,type:'isian',lv:'Penerapan · C3',q:'Lengkapi kalimat berikut dengan kata posisi yang tepat (hiragana/romaji):<br><span class="jp">{喫茶店|きっさてん}は {公園|こうえん}の ＿＿＿ に あります。</span>',acc:['ひだり','hidari','左'],key:'ひだり (hidari)'},
+  {n:5,type:'pg',lv:'Penalaran · C4',q:'Seorang turis keluar dari stasiun dan bertanya <span class="jp">「すみません、{喫茶店|きっさてん}は どこですか。」</span> Jawaban yang paling tepat dan membantu adalah …',o:['あの {花屋|はなや}の {上|うえ}です。','{駅|えき}の {右|みぎ}です。','{銀行|ぎんこう}の {中|なか}に います。','{喫茶店|きっさてん}は ありません。'],a:0},
+ ]},
+ {s:'s2',items:[
+  {n:6,type:'pg',lv:'Pemahaman · C2',q:'Berapa jumlah saudara kandung (<span class="jp">きょうだい</span>) Rina?',o:['ひとり','ふたり','さんにん','ごにん'],a:1},
+  {n:7,type:'jodoh',lv:'Pemahaman · C2',q:'<b>(Menjodohkan)</b> Pasangkan kata dengan artinya sesuai konteks teks!',pairs:[['{兄|あに}','kakak laki-laki (milik sendiri)'],['{妹|いもうと}','adik perempuan (milik sendiri)'],['{両親|りょうしん}','orang tua'],['{写真|しゃしん}','foto']],extra:['kakak perempuan']},
+  {n:8,type:'isian',lv:'Numerasi · C3',q:'<b>(AKM Numerasi)</b> Rina pergi ke sekolah 3 kali seminggu. Perjalanan sekali jalan 30 menit. Berapa <b>jam</b> total waktu perjalanan <u>pulang-pergi</u> Rina dalam seminggu? Tulis angkanya.<br><span class="jp">ぜんぶで ＿＿＿ {時間|じかん}です。</span>',acc:['3','３','さん','san','3じかん','3jikan','3時間','さんじかん'],key:'3 じかん (30 × 2 × 3 = 180 menit = 3 jam)'},
+  {n:9,type:'bs',lv:'Pemahaman · C2',q:'Tentukan <b>Benar (B)</b> atau <b>Salah (S)</b> sesuai isi teks!',st:[['リナさんの {家族|かぞく}は 4{人|にん}です。',0],['リナさんは {日本|にほん}に 2か{月|げつ} います。',1],['つくえの {上|うえ}に {写真|しゃしん}が あります。',1],['リナさんは {毎日|まいにち} {日本語|にほんご}の {学校|がっこう}へ {行|い}きます。',0]]},
+  {n:10,type:'pg',lv:'Penalaran · C4',q:'Rina membeli 2 kursi baru untuk kamarnya. Kalimat yang tepat untuk menambah deskripsi kamarnya adalah …',o:['いすが ふたり あります。','いすが にだい あります。','いすが ふたつ あります。','いすが ふたつ います。'],a:2},
+ ]},
+ {s:'s3',items:[
+  {n:11,type:'pg',lv:'Penalaran · C5 (HOTS)',q:'Berdasarkan tabel dan situasi, layanan yang paling tepat dipilih Rina adalah … karena …',o:['{船便|ふなびん}, karena paling murah.','{航空便|こうくうびん}, karena tiba sebelum ulang tahun dan biayanya masih cukup.','EMS, karena paling cepat.','Tidak ada layanan yang memungkinkan.'],a:1},
+  {n:12,type:'isian',lv:'Numerasi · C3',q:'Jika Rina mengirim <b>2 paket</b> dengan <span class="jp">{船便|ふなびん}</span>, berapa total biayanya? (tulis angka saja)<br><span class="jp">ぜんぶで ＿＿＿ {円|えん}です。</span>',acc:['5200','5,200','5.200','５２００','5200えん','5200円'],key:'5,200 えん (2.600 × 2)'},
+  {n:13,type:'pg',lv:'Penerapan · C3',q:'Petugas bertanya <span class="jp">「{船便|ふなびん}ですか、{航空便|こうくうびん}ですか。」</span> Rina ingin tahu <u>lama pengiriman</u> terlebih dahulu. Kalimat yang tepat:',o:['どのくらい かかりますか。','いくつ ありますか。','{何人|なんにん} いますか。','どこに ありますか。'],a:0},
+ ]},
+ {s:null,title:'BAGIAN PRODUKSI · HOTS (C6 – Mencipta)',items:[
+  {n:14,type:'uraian',lv:'Mencipta · C6',q:'Deskripsikan <b>kamarmu sendiri</b> dalam minimal <b>5 kalimat</b> bahasa Jepang. Syarat: (a) minimal 3 kata posisi berbeda, (b) memakai あります <u>dan</u> います, (c) minimal 2 kata bantu bilangan berbeda.',model:'わたしの へやに ベッドが ひとつと つくえが ひとつ あります。<br>つくえの うえに パソコンが 1だい あります。<br>ベッドの したに はこが あります。はこの なかに しゃしんや てがみが あります。<br>まどの ちかくに ねこが います。<br>ドアの みぎに たなが あります。たなに シャツが 5まい あります。'},
+  {n:15,type:'uraian',lv:'Mencipta · C6',q:'Buatlah <b>percakapan 6–8 baris</b> di kantor pos antara kamu dan petugas. Kamu ingin mengirim oleh-oleh ke temanmu di Jepang. Percakapan harus: (a) menyebut tujuan, (b) menanyakan harga 2 layanan, (c) menanyakan lama pengiriman, (d) memutuskan layanan beserta alasan logis.',model:'わたし：これ、にほんまで おねがいします。<br>きょくいん：ふなびんですか、こうくうびんですか。<br>わたし：こうくうびんは いくらですか。<br>きょくいん：3,000えんです。<br>わたし：ふなびんは？<br>きょくいん：1,500えんです。<br>わたし：どのくらい かかりますか。<br>きょくいん：こうくうびんで 5か、ふなびんで 1かげつぐらいです。<br>わたし：じゃ、こうくうびんで おねがいします。(Alasan: temanku ulang tahun minggu depan.)'},
+ ]},
+];
+const TYPEL={pg:'Pilihan Ganda',pgk:'PG Kompleks',bs:'Benar/Salah',jodoh:'Menjodohkan',isian:'Isian Singkat',uraian:'Uraian'};
+function lkQ(it){let h=`<div class="lq" id="lq${it.n}"><div class="lq-h"><span class="qn">${it.n}</span><span class="tag">${TYPEL[it.type]}</span><span class="tag lv">${it.lv}</span></div><div class="lq-q">${rb(it.q)}</div>`;
+ if(it.type==='pg')h+=it.o.map((o,i)=>`<label class="o"><input type="radio" name="q${it.n}" value="${i}"><span>${'ABCD'[i]}. ${rb(o)}</span></label>`).join('');
+ if(it.type==='pgk')h+=it.o.map((o,i)=>`<label class="o"><input type="checkbox" name="q${it.n}" value="${i}"><span>${rb(o)}</span></label>`).join('');
+ if(it.type==='bs')h+=`<table><tr><th>Pernyataan</th><th style="width:60px">B</th><th style="width:60px">S</th></tr>${it.st.map((s,i)=>`<tr><td>${rb(s[0])}</td><td><input type="radio" name="q${it.n}_${i}" value="1"></td><td><input type="radio" name="q${it.n}_${i}" value="0"></td></tr>`).join('')}</table>`;
+ if(it.type==='jodoh'){const R=shuffle(it.pairs.map(p=>p[1]).concat(it.extra||[]));h+=`<table>${it.pairs.map((p,i)=>`<tr><td style="width:40%">${rb(p[0])}</td><td style="text-align:left"><select data-j="${i}"><option value="">— pilih —</option>${R.map(r=>`<option>${r}</option>`).join('')}</select></td></tr>`).join('')}</table>`}
+ if(it.type==='isian')h+=`<input type="text" placeholder="Jawaban…" style="width:260px">`;
+ if(it.type==='uraian')h+=`<textarea placeholder="Tulis jawabanmu di sini (boleh hiragana/katakana)…"></textarea><div class="model fb"><b>Contoh jawaban (acuan):</b><br>${it.model}</div>`;
+ return h+(it.type!=='uraian'?'<div class="fb"></div>':'')+'</div>'}
+function renderLK(){$('#lkpdDoc').innerHTML=`
+<div class="lk-head"><div><div class="t1">📋 LEMBAR KERJA PESERTA DIDIK (LKPD)</div><div>Bahasa Jepang · Minna no Nihongo Shokyu I <b>Bab 10 & 11</b></div><div style="font-size:.85rem">Berbasis AKM / TKA · Soal HOTS · Kelas XII SMA</div></div><div class="badge">⏱ 60 menit<br>15 soal</div></div>
+<div class="ident"><div><label>Nama</label><input id="lkNm" value="${esc(S.full||S.name||'')}"></div><div><label>Kelas</label><input id="lkKl" placeholder="XII …" value="${esc(S.kelas||'')}"></div><div><label>No. Absen</label><input id="lkAb" value="${esc(S.absen||'')}"></div><div><label>Tanggal</label><input id="lkTg" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div>
+<div class="lk-box"><h4>🎯 Tujuan Pembelajaran</h4><ol style="padding-left:20px;font-size:.92rem"><li>Peserta didik dapat menganalisis letak benda/tempat dari denah menggunakan pola <span class="jp">〜に〜が あります/います</span>.</li><li>Peserta didik dapat memahami teks perkenalan dan menggunakan kata bantu bilangan dengan tepat.</li><li>Peserta didik dapat memecahkan masalah dan mencipta percakapan di kantor pos secara logis.</li></ol></div>
+<div class="lk-box"><h4>📌 Petunjuk Pengerjaan</h4><ul style="padding-left:20px;font-size:.92rem"><li>Bacalah setiap <b>stimulus</b> (denah, teks, tabel) dengan cermat sebelum menjawab.</li><li>Bentuk soal: Pilihan Ganda, PG Kompleks (jawaban bisa lebih dari satu), Benar/Salah, Menjodohkan, Isian, dan Uraian.</li><li>Klik <b>"Kirim Jawaban ke Guru"</b> (atau "Periksa" pada mode latihan). Soal 1–13 dinilai otomatis; kunci jawaban tampil setelah dikirim. Soal 14–15 dinilai guru dengan rubrik.</li><li>Cetak / simpan sebagai PDF untuk dikumpulkan.</li></ul></div>
+${LK.map(sec=>(sec.s?STIM[sec.s]:`<div class="stim" style="border-color:#3b47a8;background:#f2f4ff"><span class="lab" style="background:#3b47a8">${sec.title}</span><p style="font-size:.9rem">Tunjukkan kreativitasmu! Gunakan kosakata & pola Bab 10–11.</p></div>`).replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>')+sec.items.map(lkQ).join('')).join('')}
+<div class="lk-res" id="lkRes"></div>
+<div class="lk-box"><h4>🪞 Refleksi Diri</h4><p style="font-size:.9rem">Seberapa paham kamu tentang materi ini?</p><div class="refl">${['😕 Belum paham','🙂 Cukup paham','😄 Paham','🤩 Sangat paham, bisa mengajari teman'].map(r=>`<label><input type="radio" name="refl" value="${r}"><span>${r}</span></label>`).join('')}</div><p style="font-size:.9rem;margin-top:10px">Bagian yang masih sulit bagiku:</p><input id="lkSulit" style="width:100%;border:none;border-bottom:2px solid #1d2240;padding:6px;background:transparent"></div>
+<div class="lk-box"><h4>📐 Rubrik Penilaian Uraian (untuk Guru)</h4><table class="t"><tr><th>Kriteria</th><th>4 (Sangat baik)</th><th>3 (Baik)</th><th>2 (Cukup)</th><th>1 (Kurang)</th></tr>
+<tr><td>Ketepatan tata bahasa (あります/います, partikel に・が・は)</td><td>Tanpa kesalahan</td><td>1–2 kesalahan</td><td>3–4 kesalahan</td><td>≥5 kesalahan</td></tr>
+<tr><td>Kosakata posisi & kata bantu bilangan</td><td>Semua syarat terpenuhi & tepat</td><td>Syarat terpenuhi, 1 kurang tepat</td><td>Sebagian syarat terpenuhi</td><td>Tidak memenuhi syarat</td></tr>
+<tr><td>Kelengkapan isi / alur kaiwa</td><td>Semua poin (a–d) ada & runtut</td><td>3 poin ada</td><td>2 poin ada</td><td>≤1 poin</td></tr>
+<tr><td>Penalaran & kreativitas (alasan logis, konteks nyata)</td><td>Alasan logis & kreatif</td><td>Alasan logis</td><td>Alasan kurang jelas</td><td>Tanpa alasan</td></tr></table>
+<p style="font-size:.85rem;margin-top:6px">Nilai uraian per soal = (jumlah skor ÷ 16) × 100. <b>Nilai akhir LKPD</b> = 70% objektif + 30% rata-rata uraian.</p></div>
+<div class="lk-box" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.9rem"><div>Nilai Objektif: ______ <br>Nilai Uraian: ______ <br><b>Nilai Akhir: ______</b></div><div style="text-align:center">Paraf Guru<br><br><br>( ________________ )</div><div style="text-align:center">Paraf Orang Tua<br><br><br>( ________________ )</div></div>`}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s　,，.。]/g,'').replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248))}
+function gradeLK(show){let tot=0,got=0,blank=0;const res={};LK.flatMap(s=>s.items).forEach(it=>{const el=$('#lq'+it.n),fb=el.querySelector('.fb');if(it.type==='uraian'){res['Uraian '+it.n]=el.querySelector('textarea').value.trim()||'(kosong)';if(show)fb.classList.add('show');return}let sc=0,key='',ans='',ks='';
+ if(it.type==='pg'){const c=el.querySelector('input:checked');sc=c&&+c.value===it.a?1:0;key=`${'ABCD'[it.a]}. ${rb(it.o[it.a])}`;ans=c?'ABCD'[+c.value]:'-';ks='ABCD'[it.a]}
+ if(it.type==='pgk'){const ch=$$(`#lq${it.n} input:checked`).map(x=>+x.value).sort();sc=ch.join()===it.a.slice().sort().join()?1:0;key=it.a.map(i=>rb(it.o[i])).join(' ・ ');ans=ch.map(i=>'ABCDE'[i]).join(',')||'-';ks=it.a.map(i=>'ABCDE'[i]).join(',')}
+ if(it.type==='bs'){let k=0;const a=[];it.st.forEach((s,i)=>{const c=el.querySelector(`input[name="q${it.n}_${i}"]:checked`);a.push(c?(+c.value?'B':'S'):'-');if(c&&+c.value===s[1])k++});sc=k/it.st.length;key=it.st.map((s,i)=>`${i+1}=${s[1]?'B':'S'}`).join(', ');ans=a.join(',');ks=it.st.map(s=>s[1]?'B':'S').join(',')}
+ if(it.type==='jodoh'){let k=0;const a=[];$$(`#lq${it.n} select`).forEach(s=>{const ok=s.value===it.pairs[+s.dataset.j][1];if(ok)k++;a.push(plain(it.pairs[+s.dataset.j][0])+'→'+(s.value||'-'))});sc=k/it.pairs.length;key=it.pairs.map(p=>`${rb(p[0])} → ${p[1]}`).join('; ');ans=a.join('; ');ks=it.pairs.map(p=>plain(p[0])+'→'+p[1]).join('; ')}
+ if(it.type==='isian'){const raw=el.querySelector('input').value.trim();sc=it.acc.some(a=>norm(a)===norm(raw))?1:0;key=it.key;ans=raw||'-';ks=it.key}
+ if(/^[-,; ]*$/.test(ans.replace(/[^;→,\-]*→-/g,'-')))blank++;tot++;got+=sc;const mark=sc===1?'✅':sc>0?'🟡':'❌';res['Soal '+it.n]=`${mark} ${ans}`+(sc<1?`  (kunci: ${ks})`:'')+(sc>0&&sc<1?` [${Math.round(sc*100)}%]`:'');
+ if(show){el.classList.toggle('ok',sc===1);el.classList.toggle('bad',sc<1);fb.classList.add('show');fb.innerHTML=(sc===1?'✅ Benar!':sc>0?`🟡 Sebagian benar (${Math.round(sc*100)}%).`:'❌ Belum tepat.')+` <span style="color:#3b47a8">Kunci: <span class="jp">${key}</span></span>`}});
+ return {nilai:Math.round(got/tot*100),res,blank}}
+function showLKResult(nilai,extra){$('#lkRes').className='lk-res show';$('#lkRes').innerHTML=`<div style="font-size:2.4rem;font-weight:800">${nilai}</div><div>Nilai objektif (soal 1–13) · ${nilai>=75?'✅ Tuntas KKM':'📚 Belum tuntas – pelajari lagi bagian yang salah'}</div><div style="font-size:.85rem;opacity:.85">${extra||'Soal 14–15: bandingkan dengan contoh jawaban, lalu serahkan ke guru.'}</div>`;$('#lkRes').scrollIntoView({behavior:'smooth',block:'center'});if(!S.stats.lkpd){S.stats.lkpd=1;save();addXP(30)}else save();if(nilai>=80)confetti()}
+$('#lkCheck').onclick=()=>{const g=gradeLK(true);showLKResult(g.nilai)};
+$('#lkSend').onclick=async()=>{if(!sheetURL()){toast('⚠️ Guru belum menghubungkan spreadsheet. Gunakan tombol Periksa / Cetak.');return}
+ const nm=$('#lkNm').value.trim(),kl=$('#lkKl').value.trim(),ab=$('#lkAb').value.trim();if(!nm||!kl||!ab){toast('✍️ Isi Nama, Kelas, dan No. Absen di bagian atas LKPD.');$('#lkNm').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const g=gradeLK(false);const kosong=g.blank+Object.entries(g.res).filter(([k,v])=>v==='(kosong)').length;
+ if(!confirm(`Kirim jawaban LKPD sekarang?\n\n${kosong?`⚠️ Ada ${kosong} soal yang masih kosong.\n`:''}Setelah dikirim, jawaban dikunci dan kunci jawaban ditampilkan.`))return;
+ S.full=nm;S.kelas=kl;S.absen=ab;S.stats.lkTry=(S.stats.lkTry||0)+1;save();const rf=document.querySelector('input[name=refl]:checked');
+ const rec={'ID Kiriman':uid(),'Nama':nm,'Kelas':kl,'No Absen':ab,'Tanggal LKPD':$('#lkTg').value,'Nilai Objektif':g.nilai,...g.res,'Refleksi':rf?rf.value:'-','Bagian Sulit':$('#lkSulit').value.trim()||'-','Kiriman ke-':S.stats.lkTry};
+ const ok=await submitData('lkpd',rec,'Jawaban LKPD');if(ok){$$('#lkpdDoc input,#lkpdDoc select,#lkpdDoc textarea').forEach(x=>x.disabled=true);const g2=gradeLK(true);showLKResult(g2.nilai,'📤 Jawaban sudah terkirim ke spreadsheet guru. Soal uraian 14–15 akan dinilai guru.');$('#lkSend').disabled=true;$('#lkSend').textContent='✅ Terkirim'}};
+$('#lkReset').onclick=()=>{if(confirm('Kosongkan semua jawaban LKPD?')){renderLK();$('#lkSend').disabled=false;$('#lkSend').textContent='📤 Kirim Jawaban ke Guru';$('#lkRes').className='lk-res'}};
+
+/* ======================= SPREADSHEET SYNC ======================= */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function sheetURL(){let p='';try{p=new URLSearchParams(location.search).get('sheet')||''}catch(e){}let l='';try{l=localStorage.getItem('nihongoLab_sheetURL')||''}catch(e){}return (SHEET_URL_EMBED||p||l||'').trim()}
+function renderSync(){const on=!!sheetURL();['#syncHome','#syncQuiz','#syncLk'].forEach(s=>{const e=$(s);e.classList.toggle('on',on);e.innerHTML=`<i></i>${on?'Terhubung ke spreadsheet guru':(s==='#syncHome'?'Belum terhubung':'Mode latihan (tidak terkirim)')}`});$('#lkCheck').style.display=on?'none':'';$('#lkSend').style.display=on?'':'none';$('#urlInp').value=sheetURL();if(SHEET_URL_EMBED){$('#teacherBox').style.display='none'}}
+async function postSheet(type,record){const url=sheetURL();const body=JSON.stringify({type,record});let r;
+ try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(e){await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return {ok:true,blind:true}}
+ let j;try{j=await r.json()}catch(e){return {ok:true,blind:true}}if(!j.ok)throw new Error('server:'+j.error);return j}
+function ov(html){$('#sendBox').innerHTML=html;$('#sendOv').classList.add('show')}
+async function submitData(type,record,label){ov(`<div class="spin"></div><h3>Mengirim ${label}…</h3><p class="mut">Jangan tutup halaman ini.</p>`);
+ try{const j=await postSheet(type,record);beep(1);confetti();ov(`<div style="font-size:3rem">✅</div><h3>${label} terkirim!</h3><p class="mut">${esc(record['Nama'])} · ${esc(record['Kelas'])} · Absen ${esc(record['No Absen'])}${j.row?`<br>Tercatat di baris ke-${j.row}`:''}</p><p style="font-size:.8rem" class="mut">Kode kiriman: <b>${record['ID Kiriman']}</b></p><button class="btn" onclick="$('#sendOv').classList.remove('show')">Oke 👍</button>`);return true}
+ catch(e){if(String(e.message).startsWith('server:')){ov(`<div style="font-size:3rem">⚠️</div><h3>Spreadsheet menolak data</h3><p class="mut">${esc(e.message.slice(7))}</p><p class="mut" style="font-size:.85rem">Laporkan ke guru.</p><button class="btn" onclick="$('#sendOv').classList.remove('show')">Tutup</button>`);return false}
+  const q=JSON.parse(localStorage.getItem('nihongoLab_queue')||'[]');q.push({type,record,label});try{localStorage.setItem('nihongoLab_queue',JSON.stringify(q))}catch(x){}
+  ov(`<div style="font-size:3rem">📶</div><h3>Belum tersambung internet</h3><p class="mut">${label} disimpan di perangkat ini dan akan <b>dikirim otomatis</b> saat internet tersedia. Jangan hapus data browser.</p><button class="btn" onclick="$('#sendOv').classList.remove('show')">Mengerti</button>`);return true}}
+async function flushQueue(){let q;try{q=JSON.parse(localStorage.getItem('nihongoLab_queue')||'[]')}catch(e){return}if(!q.length||!sheetURL())return;const left=[];for(const it of q){try{await postSheet(it.type,it.record)}catch(e){left.push(it)}}try{localStorage.setItem('nihongoLab_queue',JSON.stringify(left))}catch(e){}if(left.length<q.length)toast(`📤 ${q.length-left.length} kiriman tertunda berhasil dikirim!`)}
+addEventListener('online',flushQueue);
+/* teacher panel */
+$('#gsCode').value=GS_CODE;
+$('#gsCopy').onclick=async()=>{try{await navigator.clipboard.writeText(GS_CODE);toast('📋 Kode Apps Script tersalin!')}catch(e){$('#gsCode').select();document.execCommand('copy');toast('📋 Kode tersalin!')}};
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('#gsDown').onclick=()=>dl('Code.gs',GS_CODE,'text/plain');
+const validURL=u=>/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u);
+$('#urlSave').onclick=()=>{const u=$('#urlInp').value.trim();if(!validURL(u)){$('#urlMsg').textContent='❌ URL harus diawali https://script.google.com/macros/s/… dan berakhiran /exec';return}try{localStorage.setItem('nihongoLab_sheetURL',u)}catch(e){}renderSync();$('#urlMsg').textContent='✅ Tersimpan di perangkat ini. Untuk siswa, gunakan "Unduh File Siswa".'};
+$('#urlTest').onclick=async()=>{const u=$('#urlInp').value.trim()||sheetURL();if(!validURL(u)){$('#urlMsg').textContent='❌ Masukkan URL yang valid dulu.';return}$('#urlMsg').textContent='⏳ Menguji…';try{const r=await fetch(u);const j=await r.json();$('#urlMsg').textContent=j.ok?'🟢 '+j.msg:'⚠️ Respons tidak dikenali.'}catch(e){$('#urlMsg').innerHTML='⚠️ Tidak bisa dibaca langsung dari sini. <a href="'+esc(u)+'" target="_blank" style="color:var(--sky)">Buka URL di tab baru</a> — jika muncul tulisan "AKTIF ✅", koneksi sudah benar. Pastikan akses deployment = "Siapa saja".'}};
+$('#urlBuild').onclick=()=>{const u=$('#urlInp').value.trim()||sheetURL();if(!validURL(u)){$('#urlMsg').textContent='❌ Masukkan URL yang valid dulu.';return}const re=new RegExp('/\\*SHEET'+'_URL\\*/"[^"]*"/\\*END\\*/');if(!re.test(PAGE_SRC)){$('#urlMsg').textContent='❌ Gagal membuat file.';return}dl('Lab_Nihongo_SISWA_Bab10-11.html',PAGE_SRC.replace(re,'/*SHEET'+'_URL*/'+JSON.stringify(u)+'/*END*/'),'text/html');$('#urlMsg').textContent='✅ File siswa diunduh. Bagikan file ini ke siswa (via Google Classroom/WA/Drive).'};
+$('#urlClear').onclick=()=>{try{localStorage.removeItem('nihongoLab_sheetURL')}catch(e){}renderSync();$('#urlInp').value='';$('#urlMsg').textContent='Koneksi di perangkat ini dihapus.'};
+
+/* ======================= INIT ======================= */
+renderPlayer();renderVocab();renderPola('10');newRoom();newCtr();loadSent();renderDlg();drawSitu();renderLK();renderSync();flushQueue();$('#qzNm').value=S.full||S.name||'';$('#qzKl').value=S.kelas||'';$('#qzAb').value=S.absen||'';
+</script>
+</body>
+</html>
